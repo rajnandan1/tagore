@@ -7,7 +7,7 @@
 
 A Claude Code plugin for prose that other people read. It has 3 parts:
 
-- **The `fair-copy` skill** rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact of the draft.
+- **The `fair-copy` skill** rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact that the reader needs.
 - **A Stop hook** runs each time Claude tries to end a turn. If the turn changed a doc, Claude must first have a fresh subagent read the new text as a newcomer.
 - **The `straight-talk` output style** shapes what Claude says to you in the session. The answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action. You turn it on and off yourself.
 
@@ -46,7 +46,7 @@ The docs are a website at <https://tagore.rajnandan.com/>. Its pages are the Mar
 The `fair-copy` skill is declauding version 0.14.0 by Oskar Austegard, with its scripts, tests and hook config. It comes from [oaustegard/claude-skills](https://github.com/oaustegard/claude-skills/tree/366e2f2c61fbd4291774ae4d35f32bf66e3ee2e9/declauding) at commit `366e2f2c`, under the MIT license in `LICENSE`. tagore adds the plugin manifest, the marketplace file, the README, the docs in `docs/`, `GLOSSARY.md` (which defines the terms "reply" and "doc"), `evidence/README.md`, the Fable 5.2 samples in `evidence/fable-5-2/`, and the `straight-talk` output style with its reminder hook in `styles/straight-talk/`.
 `evidence/model-register-drift/` is a copy of the samples and scores by Oskar Austegard in [oaustegard/experiments](https://github.com/oaustegard/experiments/tree/1f3e6192b4d1f5ddbe1104eecbfd5a5b5c0f7b45/model-register-drift) at commit `1f3e6192`, under the MIT license in its own `LICENSE`. `evidence/README.md` says what the copy holds and how it differs from upstream.
 
-tagore changes 8 things in the declauding files from `oaustegard/claude-skills`. The `SKILL.md`, `hooks/`, `references/`, `scripts/` and `tests/` paths in this list are inside `skills/fair-copy/`.
+tagore changes 9 things in the declauding files from `oaustegard/claude-skills`. The `SKILL.md`, `hooks/`, `references/`, `scripts/` and `tests/` paths in this list are inside `skills/fair-copy/`.
 
 1. The folder is `skills/fair-copy/`, not `declauding/`.
 2. In `SKILL.md`, the `name`, the title and the `/mnt/skills/user/` path say `fair-copy`.
@@ -57,6 +57,7 @@ tagore changes 8 things in the declauding files from `oaustegard/claude-skills`.
    The specimens for entries 57 to 59 quote AI-written Wikipedia text from the [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) page, which is under the CC BY-SA 4.0 license.
 7. The four scripts are `prose_lint.py`, `prose_rank.py`, `prose_review.py` and `prose_diff.py`. Upstream gives them other names.
 8. The `description` in `SKILL.md` has one more sentence. It says that the skill is not for Claude's own replies in the session, which the `straight-talk` output style covers.
+9. Version 0.16.0 adds the "less is more" rule to step 3 of `SKILL.md`. Step 5 lets the rewrite drop what the reader does not need.
 
-The reference files keep the upstream names. So an upstream update needs only these 8 changes again, plus a merge of any file that upstream also changed among `references/models/fable.md`, `references/register.md`, `references/exceptions.md`, `SKILL.md`, the four `prose_*.py` scripts, `scripts/fresh_eyes.py`, `tests/sample-tics.md` and `tests/test_fresh_eyes.py`.
+The reference files keep the upstream names. So an upstream update needs only these 9 changes again, plus a merge of any file that upstream also changed among `references/models/fable.md`, `references/register.md`, `references/exceptions.md`, `SKILL.md`, the four `prose_*.py` scripts, `scripts/fresh_eyes.py`, `tests/sample-tics.md` and `tests/test_fresh_eyes.py`.
 <!-- --8<-- [end:credit] -->

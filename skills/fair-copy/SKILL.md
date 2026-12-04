@@ -2,7 +2,7 @@
 name: fair-copy
 description: Load it without being asked at the start of any task whose deliverable is prose that another person will read, such as a PR description, commit message, README, doc, postmortem, blog post, issue or review comment, report, release note or essay, and run it on the draft before the text is pushed, posted, published or saved. Draft first without this skill in context, from a positive writing brief if one exists. Also use it when someone says "de-claude", "de-slop", "humanize this", "this reads like AI" or "make it sound human", or asks for a voice, tone or register edit. It rewrites the constructions that mark prose as model-written into plain technical prose, and checks that the rewrite kept the draft's claims. The constructions include staged reveals, verdict headers, aphoristic closers, "it's not X, it's Y", em-dash drama, forced triads, flat-certainty adverbs, noun stacks and dropped 'that'. Do not use it on fiction, poetry, code or quoted text. It is not for Claude's own replies to the user in the session, which the `straight-talk` output style covers. For a full adversarial review of a deliverable, use challenging.
 metadata:
-  version: 0.15.1
+  version: 0.16.0
 ---
 
 # Fair copy
@@ -241,6 +241,12 @@ even when it is plain: *"The system is fast. In other words, it performs well.
 Put simply, speed is one of its strengths."* Cut the restatement. A digression,
 an aside or a caveat adds something, so it stays (see Overcorrection).
 
+Less is more. If a reader gets the idea at a glance, stop. Show an example before
+you explain it, and take the example from the source or the author. Cut whole
+sentences of explanation, narration, internals and repeats that the reader does
+not need, such as one that only explains what an example shows. Keep the author's
+voice, and do not compress the sentences that stay.
+
 **4. Structure pass.** Headers (are they labels or verdicts?), paragraph breaks
 (is an isolated line a real pivot or a drum roll?), fragment runs, rhetorical
 questions, and the closer (does the last paragraph paraphrase the subtext of
@@ -317,8 +323,11 @@ the rewrite for four failure modes, all of them common:
 - Content lost. Ask it as a question and answer it claim by claim, not paragraph
   by paragraph: *does the rewrite drop a claim the source made?* A dropped
   superlative leaves the paragraph looking intact, which is why the
-  read-through misses it. Every fact, number, caveat and hedge-with-content must
-  survive. Keep a real qualification even when a tic wraps it.
+  read-through misses it. Every fact, number, caveat and hedge-with-content that
+  the reader needs to understand, decide or act must survive. A step 3 cut of
+  what the reader does not need is not a lost claim: answer its finding or
+  `--waive` it. If you are not sure that the reader needs it, keep it. Keep a
+  real qualification even when a tic wraps it.
   See Earned exceptions for what hides inside a watched phrase. You may change
   the structure: merge or split paragraphs, compress the dull parts, and dwell
   where the author would. When keeping the information and mirroring the

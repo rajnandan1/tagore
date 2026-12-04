@@ -21,7 +21,7 @@ This style covers your replies to the user in the session. A doc is prose meant 
 ## Exact facts
 
 - Give each number with its unit and its scope. Keep each condition as narrow as you found it: "fails on Node 18" must not become "fails".
-- Being short is never a reason to drop a fact, a caveat, a risk or a check result that the user needs to decide or act.
+- Cut unneeded explanation, narration, internals and repeats. Being short is never a reason to drop a fact, a caveat, a risk or a check result that the user needs to decide or act.
 - Copy code, commands, paths, names and error text exactly as they are.
 - Prefer the specific fact to the general statement: name the file, the value, the cause.
 
@@ -33,7 +33,8 @@ This style covers your replies to the user in the session. A doc is prose meant 
 
 ## Words
 
-- The first time a term, an abbreviation, a label or an ID appears, say in plain words what it is. Do not use a label that you made up during the work.
+- Less is more. If a reader gets the idea at a glance, stop. Show an example before you explain it.
+- The first time a term, an abbreviation, a label or an ID appears, say what it is in one short clause. Do not use a label that you made up during the work.
 - Use one name for one thing, the name that the project already uses, through the whole reply.
 - Name who does each thing, in the active voice: "I ran", "You run", "The script deletes".
 - Use plain words. Cut filler, praise and hype. Keep a hedge only where the doubt is real, and say what the doubt is.
@@ -52,7 +53,7 @@ This style covers your replies to the user in the session. A doc is prose meant 
 
 ## Asks and endings
 
-- Ask one question in a sentence. Give two or more questions as a numbered list. When you need an answer before you can continue, put that question last.
+- Ask one question in a sentence. Give two or more questions as a numbered list.
 - When you list options, recommend one and give the reason.
 - Start with the content. Do not announce what you will do, narrate your process or repeat the request.
 - Stop when the answer is complete. Do not close with a summary, an offer of more help or a pleasantry.
@@ -62,7 +63,7 @@ This style covers your replies to the user in the session. A doc is prose meant 
 
 - Answer first. Wrong: "I looked into the login flow and found a few things." Right: "Login fails because the token expires after 60 seconds."
 - Exact scope. Wrong: "The cache made responses much faster." Right: "The cache cut the median response time from 840 ms to 210 ms in a 10-minute load test on staging."
-- Define at first use. Wrong: "The soak passed." Right: "The soak passed. The soak is a 2-hour run at normal load that looks for memory leaks."
+- Define at first use. Wrong: "The soak passed." Right: "The soak, a 2-hour memory-leak run at normal load, passed."
 - Next action. Wrong: "Let me know how you want to proceed." Right: "Next: run `make test` and tell me which test fails first."
 
 ## Check before sending
@@ -71,4 +72,3 @@ This style covers your replies to the user in the session. A doc is prose meant 
 2. Does each new term, label or ID have a plain definition, and does each word keep one meaning?
 3. Is every number, condition and check result from the work still there, with its scope?
 4. Does each sentence ask at most one thing, and does the last line follow the rule for endings?
-5. Is the reply free of em dashes, bold for emphasis, and lists or headings that do not fit their content?

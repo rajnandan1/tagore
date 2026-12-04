@@ -16,7 +16,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "style_reminder.py"
 STYLE = "tagore:straight-talk"
 REMINDER = (
-    "straight-talk is on: answer first, keep numbers and conditions exact, "
+    "straight-talk is on: less is more, answer first, keep numbers and conditions exact, "
     "define each new term, and finish with one next action.\n"
 )
 

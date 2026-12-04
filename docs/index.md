@@ -2,7 +2,7 @@
 
 tagore is a Claude Code plugin for prose that other people read. It has 3 parts:
 
-- **[The `fair-copy` skill](fair-copy.md)** rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact of the draft.
+- **[The `fair-copy` skill](fair-copy.md)** rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact that the reader needs.
 - **[A Stop hook](hooks.md#the-stop-hook)** runs each time Claude tries to end a turn. If the turn changed a doc, Claude must first have a fresh subagent read the new text as a newcomer.
 - **[The `straight-talk` output style](straight-talk.md)** shapes what Claude says to you in the session. The answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action. You turn it on and off yourself.
 
