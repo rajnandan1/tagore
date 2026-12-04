@@ -1,6 +1,6 @@
 ---
 name: straight-talk
-description: Makes each reply clear on the first read. Answer first, exact facts, defined terms, one next action.
+description: Makes each reply clear on the first read. Brief, answer first, exact facts, defined terms, one next action.
 keep-coding-instructions: true
 ---
 
@@ -63,7 +63,7 @@ This style covers your replies to the user in the session. A doc is prose meant 
 
 - Answer first. Wrong: "I looked into the login flow and found a few things." Right: "Login fails because the token expires after 60 seconds."
 - Exact scope. Wrong: "The cache made responses much faster." Right: "The cache cut the median response time from 840 ms to 210 ms in a 10-minute load test on staging."
-- Define at first use. Wrong: "The soak passed." Right: "The soak, a 2-hour memory-leak run at normal load, passed."
+- Define at first use. Wrong: "The soak passed." Right: "The soak, a 2-hour run that looks for memory leaks, passed."
 - Next action. Wrong: "Let me know how you want to proceed." Right: "Next: run `make test` and tell me which test fails first."
 
 ## Check before sending

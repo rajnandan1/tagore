@@ -245,7 +245,7 @@ Less is more. If a reader gets the idea at a glance, stop. Show an example befor
 you explain it, and take the example from the source or the author. Cut whole
 sentences of explanation, narration, internals and repeats that the reader does
 not need, such as one that only explains what an example shows. Keep the author's
-voice, and do not compress the sentences that stay.
+voice, digressions, asides, caveats and judgment, and compress nothing that stays.
 
 **4. Structure pass.** Headers (are they labels or verdicts?), paragraph breaks
 (is an isolated line a real pivot or a drum roll?), fragment runs, rhetorical

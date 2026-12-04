@@ -30,6 +30,6 @@ The Stop hook sees a doc only when the doc is a `.md` or `.html` file. It does n
 
 ## How tagore shapes a reply
 
-An output style is a file of instructions that Claude Code sends to Claude with every request. While the `straight-talk` style is on, those instructions tell Claude how to write each reply: less is more, the answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action.
+An output style is a file of instructions that Claude Code sends to Claude with every request. While the `straight-talk` style is on, those instructions tell Claude how to write each reply: Claude stops once the reader has the idea, the answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action.
 
 The style is an instruction to Claude, and nothing enforces it. In a long session, Claude can drift away from the rules. So the reminder hook adds one line that names 5 of the rules each time you send a message. [Hooks](hooks.md#the-reminder-hook) shows that line.

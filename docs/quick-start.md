@@ -33,7 +33,7 @@ Run this command:
 /output-style tagore:straight-talk
 ```
 
-From your next message, Claude puts the answer in the first sentence of each reply, keeps numbers exact, defines each new term and ends with one next action. To turn the style off, run `/output-style default`.
+From your next message, Claude stops once the reader has the idea, puts the answer in the first sentence of each reply, keeps numbers exact, defines each new term and ends with one next action. To turn the style off, run `/output-style default`.
 
 [The `straight-talk` output style](straight-talk.md) gives the rules and says how to use the style in every project.
 
