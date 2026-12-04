@@ -18,6 +18,8 @@ tagore has 3 parts: the `fair-copy` skill, the Stop hook and the `straight-talk`
 
 The Stop hook sees a doc only when the doc is a `.md` or `.html` file. It does not see a doc that Claude posts, such as a PR description.
 
+Neither the `fair-copy` skill nor the Stop hook works on a file in a folder named `.scratch/` or `scratch/`, wherever that folder sits in the project, even when you ask Claude to run the skill on that file. Such a folder holds working notes, and a file in it is never a doc. To have such a file checked, move it out of the folder. [Files that the Stop hook skips](skipped-files.md) lists all the files and folders that the Stop hook skips.
+
 ## How tagore checks a doc
 
 1. Claude writes a draft.
