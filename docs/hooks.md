@@ -3,7 +3,7 @@
 A hook is a command that Claude Code runs at a fixed point in a session. tagore has 2 hooks:
 
 - [The Stop hook](#the-stop-hook) runs each time Claude tries to end a turn. If the turn changed a doc, the hook makes Claude send the new text to a fresh subagent.
-- [The reminder hook](#the-reminder-hook) runs each time you send a message. While the `straight-talk` output style is on, it reminds Claude of 4 rules of the style.
+- [The reminder hook](#the-reminder-hook) runs each time you send a message. While the `straight-talk` output style is on, it reminds Claude of 5 rules of the style.
 
 Both hooks are on while the plugin is enabled.
 
@@ -23,10 +23,10 @@ To make a packet of a whole `.md` or `.html` file at any time, run `python3 skil
 
 ## The reminder hook
 
-Claude reads the [`straight-talk` output style](straight-talk.md) at the start of a session, and in a long session it can drift away from the rules. Claude Code already adds a short line on each turn that says the style is active (seen on Claude Code 2.1.330). The reminder hook adds a second line, which names 4 rules:
+Claude reads the [`straight-talk` output style](straight-talk.md) at the start of a session, and in a long session it can drift away from the rules. Claude Code already adds a short line on each turn that says the style is active (seen on Claude Code 2.1.330). The reminder hook adds a second line, which names 5 rules:
 
 ```
-straight-talk is on: answer first, keep numbers and conditions exact, define each new term, and finish with one next action.
+straight-talk is on: less is more, answer first, keep numbers and conditions exact, define each new term, and finish with one next action.
 ```
 
 The hook runs `styles/straight-talk/scripts/style_reminder.py` each time you send a message. It needs `python3`. It prints the line only when the `outputStyle` setting is `tagore:straight-talk`. Claude Code adds the line to what Claude reads, and it does not show the line to you. To find that setting, it reads these 3 files in order and takes the first one that sets `outputStyle`:

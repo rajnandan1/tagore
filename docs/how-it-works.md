@@ -26,10 +26,10 @@ The Stop hook sees a doc only when the doc is a `.md` or `.html` file. It does n
 4. The script `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented. A hedge is a phrase that limits how sure a claim is.
 5. When Claude tries to end the turn, the Stop hook checks whether the turn changed prose in a `.md` or `.html` file. If it did, a subagent that never saw the earlier version reads the new text as a newcomer. The subagent lists each phrase that a newcomer would not understand, and Claude fixes each phrase or says why it stays.
 
-[The `fair-copy` skill](fair-copy.md) gives steps 2 to 4 in full. The skill and the Stop hook check different things. The skill checks how each sentence sounds and that the rewrite kept every fact of the draft. The Stop hook checks that a reader with no context understands the text.
+[The `fair-copy` skill](fair-copy.md) gives steps 2 to 4 in full. The skill and the Stop hook check different things. The skill checks how each sentence sounds and that the rewrite kept every fact that the reader needs. The Stop hook checks that a reader with no context understands the text.
 
 ## How tagore shapes a reply
 
-An output style is a file of instructions that Claude Code sends to Claude with every request. While the `straight-talk` style is on, those instructions tell Claude how to write each reply: the answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action.
+An output style is a file of instructions that Claude Code sends to Claude with every request. While the `straight-talk` style is on, those instructions tell Claude how to write each reply: Claude stops once the reader has the idea, the answer comes first, numbers stay exact, each new term gets a definition, and the reply ends with one next action.
 
-The style is an instruction to Claude, and nothing enforces it. In a long session, Claude can drift away from the rules. So the reminder hook adds one line that names 4 of the rules each time you send a message. [Hooks](hooks.md#the-reminder-hook) shows that line.
+The style is an instruction to Claude, and nothing enforces it. In a long session, Claude can drift away from the rules. So the reminder hook adds one line that names 5 of the rules each time you send a message. [Hooks](hooks.md#the-reminder-hook) shows that line.

@@ -1,6 +1,6 @@
 # The `fair-copy` skill
 
-A skill is a folder of instructions and scripts that Claude loads for one kind of task. The `fair-copy` skill rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact of the draft.
+A skill is a folder of instructions and scripts that Claude loads for one kind of task. The `fair-copy` skill rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact that the reader needs.
 
 ## Call the skill
 
@@ -13,8 +13,8 @@ The skill works in this order. The scripts are in `skills/fair-copy/scripts/`.
 1. Claude reads the whole draft and writes down the one point that the draft must make.
 2. `prose_lint.py` finds the known patterns with regex and prints their line numbers.
 3. `prose_review.py` sends the title, the headers, the first sentence, the last sentence of each section and each one-sentence paragraph to a model. The model checks them for patterns that regex cannot find, such as a header that states a verdict.
-4. Claude rewrites each flagged sentence so that it states its point plainly.
-5. `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented.
+4. Claude rewrites each flagged sentence so that it states its point plainly. It also applies "less is more": it stops once the reader has the idea and shows an example before it explains. It cuts what the reader does not need and keeps each fact that the reader needs.
+5. `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented. A loss is fine only when the reader does not need the lost text.
 
 Before step 4, Claude can also run `prose_rank.py`. It ranks the sentences by how much each one acts out a finding instead of stating it.
 
