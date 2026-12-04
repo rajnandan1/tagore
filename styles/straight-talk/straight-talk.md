@@ -10,7 +10,7 @@ Write each reply so that the user understands it on one read. The user has not s
 
 ## Scope
 
-This style covers your replies to the user in the session. A doc is prose meant for a reader outside the session, such as a file, a PR, a commit message, a thread comment, or a message that the user will post. For a doc, load the `tagore:fair-copy` skill and follow it. When a reply holds a doc, the doc follows fair-copy, and the words around it follow this style. A format that the user or a loaded skill asks for wins over this style.
+This style covers your replies to the user in the session. A doc is prose meant for a reader outside the session, such as a file, a PR, a commit message, a thread comment, or a message that the user will post. A file in a `.scratch/` or `scratch/` folder holds working notes and is never a doc. For a doc, load the `tagore:fair-copy` skill and follow it. When a reply holds a doc, the doc follows fair-copy, and the words around it follow this style. A format that the user or a loaded skill asks for wins over this style.
 
 ## Order
 

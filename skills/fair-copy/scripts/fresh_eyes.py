@@ -51,7 +51,7 @@ _AGENT_FILES = (r"(?:CLAUDE|CLAUDE\.local|AGENTS?|AGENTS\.(?:override|local)|GEM
                 r"|raw_memories|\.hermes|\.aider\.chat\.history"
                 r"|(?-i:MEMORY|SOUL|IDENTITY|BOOT|DREAMS|HEARTBEAT|HERMES|BUGBOT|POWER)"
                 r"|[^/]+\.(?:instructions|prompt|agent|chatmode))\.md")
-_AGENT_DIRS = (r"(?:\.scratch|\.agents?|_agents?|\.claude|\.cursor/(?:rules|commands|agents|skills)"
+_AGENT_DIRS = (r"(?:\.?scratch|\.agents?|_agents?|\.claude|\.cursor/(?:rules|commands|agents|skills)"
                r"|\.github/(?:instructions|agents|skills|prompts|chatmodes)|\.windsurf/(?:rules|workflows|skills)|\.devin"
                r"|\.kiro/(?:steering|agents|prompts|skills)|\.clinerules|\.cline|memory-bank|\.junie|\.roo|\.amazonq/rules"
                r"|\.augment|\.kilo|\.kilocode|\.trae/rules|\.continue/rules|\.openhands/microagents|\.idx|\.codex|\.gemini"
