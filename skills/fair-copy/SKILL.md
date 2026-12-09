@@ -295,12 +295,13 @@ subagent tool exists, read the packet yourself top to bottom, with nothing else
 open, list every phrase that leans on something the packet never says, and
 report that the read was not independent.
 
-When this skill is installed as a plugin, a Stop hook enforces the step: a turn
-that changed visible prose in a `.md` or `.html` file cannot end until a
-subagent has been sent that prompt after the last edit to those files. It skips
-changelogs, Log sections, generated pages and edits under 20 characters of
-prose, and logs each run to `~/.claude/fresh-eyes-log.jsonl`, which shows
-whether the hook runs in a given environment.
+When this skill is installed as a plugin and the `FRESH_EYES` environment
+variable is `1`, a Stop hook enforces the step: a turn that changed visible
+prose in a `.md` or `.html` file cannot end until a subagent has been sent
+that prompt after the last edit to those files. It skips changelogs, Log
+sections, generated pages and edits under 20 characters of prose, and logs each
+run to `~/.claude/fresh-eyes-log.jsonl`, which shows whether the hook runs in a
+given environment.
 
 **5. Check what the edit did.**
 

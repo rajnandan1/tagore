@@ -21,9 +21,19 @@ Give Claude a draft and say "de-claude this", "humanize this" or "this reads lik
 
 ## 3. Let the Stop hook check a file that Claude changed
 
-Ask Claude to write or change a `.md` or `.html` file. When Claude tries to end the turn, the Stop hook looks for prose that changed during the turn. If 20 or more characters of prose changed, the hook makes Claude send the new text to a subagent. A subagent is a separate Claude that Claude starts for one task, and this one never saw the earlier version of the text. The subagent lists each phrase that a reader new to the project would not understand, and Claude fixes each phrase or says why it stays.
+The Stop hook is off until you turn it on. To turn it on in every project, add this `env` key to `~/.claude/settings.json`. If the file already has an `env` key, add the `"FRESH_EYES": "1"` line inside that key instead.
 
-You do nothing in this step. [Hooks](hooks.md#the-stop-hook) says which files count and when the hook stays silent.
+```json
+{
+  "env": {
+    "FRESH_EYES": "1"
+  }
+}
+```
+
+Then ask Claude to write or change a `.md` or `.html` file. When Claude tries to end the turn, the Stop hook looks for prose that changed during the turn. If 20 or more characters of prose changed, the hook makes Claude send the new text to a subagent. A subagent is a separate Claude that Claude starts for one task, and this one never saw the earlier version of the text. The subagent lists each phrase that a reader new to the project would not understand, and Claude fixes each phrase or says why it stays.
+
+[Hooks](hooks.md#the-stop-hook) says which files count, when the hook stays silent and how to turn it on in one project only.
 
 ## 4. Turn on the output style
 

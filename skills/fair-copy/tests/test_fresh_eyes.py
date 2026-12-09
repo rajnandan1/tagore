@@ -233,7 +233,7 @@ def test_files_outside_any_repository_count_whole(tmp_path, monkeypatch):
     assert g.packet(items).count("## Log") == 0 and "steering wheel" in g.packet(items)
 
 
-def test_hook_blocks_once_then_stands_down(tmp_path, monkeypatch):
+def test_hook_off_by_default_then_blocks_once_then_stands_down(tmp_path, monkeypatch):
     out = tmp_path / "outputs"
     out.mkdir()
     t0 = time.time() - 2
@@ -242,12 +242,16 @@ def test_hook_blocks_once_then_stands_down(tmp_path, monkeypatch):
     human = {"type": "user", "message": {"content": "fix the menus"}, "timestamp": iso(t0)}
     step = {"type": "assistant", "timestamp": iso(t0 + 1), "message": {"content": []}}
     transcript.write_text("\n".join(json.dumps(r) for r in (human, step)) + "\n")
-    env = dict(os.environ, FRESH_EYES_OUT=str(tmp_path / "pk"), FRESH_EYES_LOG=str(tmp_path / "log.jsonl"), CLAUDE_PROJECT_DIR="")
-    def run(payload):
+    env = dict(os.environ, FRESH_EYES="1", FRESH_EYES_OUT=str(tmp_path / "pk"), FRESH_EYES_LOG=str(tmp_path / "log.jsonl"),
+               CLAUDE_PROJECT_DIR="")
+    off = {k: v for k, v in env.items() if k != "FRESH_EYES"}
+    def run(payload, env=env):
         r = subprocess.run([sys.executable, str(SKILL / "scripts" / "fresh_eyes.py"), "hook"], input=json.dumps(payload),
                            capture_output=True, text=True, env=env, cwd=str(out))
         assert r.returncode == 0
         return r.stdout
+    assert run({"transcript_path": str(transcript), "cwd": str(out), "stop_hook_active": False}, off) == ""
+    assert not (tmp_path / "log.jsonl").exists() and not (tmp_path / "pk").exists()
     got = run({"transcript_path": str(transcript), "cwd": str(out), "stop_hook_active": False})
     assert json.loads(got)["decision"] == "block" and g.MARK in json.loads(got)["reason"]
     assert run({"transcript_path": str(transcript), "cwd": str(out), "stop_hook_active": True}) == ""
@@ -256,7 +260,7 @@ def test_hook_blocks_once_then_stands_down(tmp_path, monkeypatch):
 
 
 def test_hook_fails_open_on_bad_input(tmp_path):
-    env = dict(os.environ, FRESH_EYES_LOG=str(tmp_path / "log.jsonl"))
+    env = dict(os.environ, FRESH_EYES="1", FRESH_EYES_LOG=str(tmp_path / "log.jsonl"))
     r = subprocess.run([sys.executable, str(SKILL / "scripts" / "fresh_eyes.py"), "hook"], input="not json",
                        capture_output=True, text=True, env=env)
     assert r.returncode == 0 and r.stdout == "" and "error" in (tmp_path / "log.jsonl").read_text()
