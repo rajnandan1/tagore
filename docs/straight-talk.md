@@ -8,8 +8,9 @@ With the style on, Claude follows these rules in each reply:
 - Each number keeps its unit and its scope, and Claude says what it did not check.
 - Less is more. If a reader gets the idea at a glance, the reply stops, and an example comes before its explanation. A fact that you need to decide or act stays.
 - Each new term gets a definition in one short clause, and one thing keeps one name.
+- Two ideas that depend on each other share one sentence, joined by the word that says how they connect, such as "because", "although", "but" or "so".
 - Each sentence asks at most one question, and the reply ends with the question that blocks the work or with one next action.
-- The reply has no em dashes and no decorative emoji, and bold marks only the label at the start of a list item.
+- The reply has no em dashes, no "it's not X, it's Y", no list of three for rhythm and no decorative emoji, and bold marks only the label at the start of a list item.
 
 To turn the style on, run `/output-style tagore:straight-talk`. To turn it off, run `/output-style default`. Each command takes effect from your next message. Claude Code saves the choice in the project's `.claude/settings.local.json`. To use the style in every project, set `"outputStyle": "tagore:straight-talk"` in `~/.claude/settings.json`.
 
