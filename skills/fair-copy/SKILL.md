@@ -248,8 +248,9 @@ an aside or a caveat adds something, so it stays (see Overcorrection).
 Ask one more question of each paragraph: could it move, unchanged, into someone
 else's piece on the same topic? If it could, it says nothing about this author or
 this case: cut it, or ask the author for what only they can add, such as what
-they measured, what went wrong or what they believe. Keep it when the reader
-needs it as background. Do not write the author's material yourself (see Do not
+they measured, what went wrong or what they believe. Keep it when it states the
+author's judgment, gives an instruction the reader needs, or gives background
+the reader needs. Do not write the author's material yourself (see Do not
 invent specifics). Where two short sentences imply a cause or a contrast that no
 word states, run the test in entry 15.
 

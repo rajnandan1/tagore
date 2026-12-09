@@ -331,10 +331,12 @@ sampler and question set."*
 A pair of short sentences can imply a cause or a contrast without saying which,
 so the reader has to guess how the second relates to the first. Run this test
 only on such a pair. A pair that tells events in order, or states two separate
-facts, stays as it is and needs no report. Try a word between them: *because*, *although*, *but*, *so*. If the draft supports one, write it and
-join the pair. If only a guess fits, leave the pair and report it under step 6 of
-`SKILL.md`, because a guessed *because* is an invented claim. Do not join them
-with a *so* clause that restates the first sentence as a maxim (entry 39).
+facts, stays as it is and needs no report. Try a word between them: *because*,
+*although*, *but*, *so*. If the draft supports one, write it and join the pair.
+If only a guess fits, leave the pair, because a guessed *because* is an invented
+claim. Report the pair under step 6 of `SKILL.md`, except in embedded mode,
+which returns only the final text. Do not join them with a *so* clause that
+restates the first sentence as a maxim (entry 39).
 
 > was: *p50 got dramatically better. p99 got worse.*
 > now: *p50 got dramatically better, but p99 got worse.*
@@ -1641,6 +1643,6 @@ rule for it, because it needs the conversation.
     before it gives the decision? Entry 62.
 19. Does a pair of short sentences imply a cause or a contrast that no word
     states? Write *because*, *although*, *but* or *so* when the draft supports
-    it, and report the pair when it does not. Entry 15.
+    it, and leave the pair when it does not. Entry 15.
 20. Could a paragraph move unchanged into someone else's piece on the same
     topic? Step 3 of `SKILL.md`.
