@@ -13,6 +13,7 @@ Staging shapes, entries 1 to 23 and 37:
 | Isolated one-line paragraph (9) | Gravitas beat | Real pivot: new actor, category shift, time jump |
 | Colon before the payload (8) | Withholding for a beat | The payload is a list, a definition, or a code block |
 | Short declarative closer (12) | Compresses the section into a moral | States a fact: "Default retries are back to 3." |
+| Sentence pair with no link (15) | The pair implies a cause or a contrast that no word states | The pair tells events in order or states two separate facts, or the second sentence gives the number or the example for the first: "Mean latency improved. p50 went from 11ms to 8ms." |
 | Em dash (16) | The dash stages a beat before the punch | A genuine inline aside, or the author's sample uses them at that rate |
 | Metaphor (6, 37) | It dresses a mechanism you could name | It is the clearest available description and no plain noun fits |
 

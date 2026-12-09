@@ -46,7 +46,7 @@ The docs are a website at <https://tagore.rajnandan.com/>. Its pages are the Mar
 The `fair-copy` skill is declauding version 0.14.0 by Oskar Austegard, with its scripts, tests and hook config. It comes from [oaustegard/claude-skills](https://github.com/oaustegard/claude-skills/tree/366e2f2c61fbd4291774ae4d35f32bf66e3ee2e9/declauding) at commit `366e2f2c`, under the MIT license in `LICENSE`. tagore adds the plugin manifest, the marketplace file, the README, the docs in `docs/`, `GLOSSARY.md` (which defines the terms "reply" and "doc"), `evidence/README.md`, the Fable 5.2 samples in `evidence/fable-5-2/`, and the `straight-talk` output style with its reminder hook in `styles/straight-talk/`.
 `evidence/model-register-drift/` is a copy of the samples and scores by Oskar Austegard in [oaustegard/experiments](https://github.com/oaustegard/experiments/tree/1f3e6192b4d1f5ddbe1104eecbfd5a5b5c0f7b45/model-register-drift) at commit `1f3e6192`, under the MIT license in its own `LICENSE`. `evidence/README.md` says what the copy holds and how it differs from upstream.
 
-tagore changes 10 things in the declauding files from `oaustegard/claude-skills`. The `SKILL.md`, `hooks/`, `references/`, `scripts/` and `tests/` paths in this list are inside `skills/fair-copy/`.
+tagore changes 11 things in the declauding files from `oaustegard/claude-skills`. The `SKILL.md`, `hooks/`, `references/`, `scripts/` and `tests/` paths in this list are inside `skills/fair-copy/`.
 
 1. The folder is `skills/fair-copy/`, not `declauding/`.
 2. In `SKILL.md`, the `name`, the title and the `/mnt/skills/user/` path say `fair-copy`.
@@ -59,6 +59,7 @@ tagore changes 10 things in the declauding files from `oaustegard/claude-skills`
 8. The `description` in `SKILL.md` has one more sentence. It says that the skill is not for Claude's own replies in the session, which the `straight-talk` output style covers.
 9. Version 0.16.0 adds the "less is more" rule to step 3 of `SKILL.md`. Step 5 lets the rewrite drop what the reader does not need.
 10. The Stop hook is off until the `FRESH_EYES` environment variable is `1`. Without it, `scripts/fresh_eyes.py hook` exits at once, and `tests/test_fresh_eyes.py` checks that it does. Step 4a of `SKILL.md` names the variable. Upstream runs the hook on every turn.
+11. Version 0.17.0 adds 2 tests. Step 3 of `SKILL.md` asks whether a paragraph could move unchanged into someone else's piece on the same topic. Entry 15 of `references/register.md` asks which word links two short sentences that imply a cause or a contrast without saying which, and `references/exceptions.md`, the self-check list in `references/register.md` and `tests/sample-tics.md` cover that test too.
 
-The reference files keep the upstream names. So an upstream update needs only these 10 changes again, plus a merge of any file that upstream also changed among `references/models/fable.md`, `references/register.md`, `references/exceptions.md`, `SKILL.md`, the four `prose_*.py` scripts, `scripts/fresh_eyes.py`, `tests/sample-tics.md` and `tests/test_fresh_eyes.py`.
+The reference files keep the upstream names. So an upstream update needs only these 11 changes again, plus a merge of any file that upstream also changed among `references/models/fable.md`, `references/register.md`, `references/exceptions.md`, `SKILL.md`, the four `prose_*.py` scripts, `scripts/fresh_eyes.py`, `tests/sample-tics.md` and `tests/test_fresh_eyes.py`.
 <!-- --8<-- [end:credit] -->

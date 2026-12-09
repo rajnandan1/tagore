@@ -322,6 +322,10 @@ People tend to underestimate how much testing matters.
 
 To some extent, this approach is arguably the best option, and it will definitely solve the problem.
 
+p50 got dramatically better. p99 got worse. p99.9 got *much* worse.
+
+The hit rate is an average. It obscures the *shape* of misses.
+
 Negatives that must stay silent — a named group of researchers, a counted list of
 challenges, a data-model relation, the verb "tend", and a hedge with no
 certainty word:

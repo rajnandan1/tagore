@@ -13,7 +13,7 @@ The skill works in this order. The scripts are in `skills/fair-copy/scripts/`.
 1. Claude reads the whole draft and writes down the one point that the draft must make.
 2. `prose_lint.py` finds the known patterns with regex and prints their line numbers.
 3. `prose_review.py` sends the title, the headers, the first sentence, the last sentence of each section and each one-sentence paragraph to a model. The model checks them for patterns that regex cannot find, such as a header that states a verdict.
-4. Claude rewrites each flagged sentence so that it states its point plainly. It also applies "less is more": it stops once the reader has the idea and shows an example before it explains. It cuts what the reader does not need and keeps each fact that the reader needs.
+4. Claude rewrites each flagged sentence so that it states its point plainly. It also applies "less is more": it stops once the reader has the idea and shows an example before it explains. It cuts what the reader does not need and keeps each fact that the reader needs. It cuts a paragraph that could move unchanged into another writer's piece on the same topic, or asks the author for what only they know. When two short sentences imply a cause or a contrast that no word states, Claude joins them with the word that links them, such as "because" or "but", only when the draft says what the link is.
 5. `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented. A loss is fine only when the reader does not need the lost text.
 
 Before step 4, Claude can also run `prose_rank.py`. It ranks the sentences by how much each one acts out a finding instead of stating it.
