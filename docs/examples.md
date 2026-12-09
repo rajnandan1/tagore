@@ -35,7 +35,7 @@ The reply names the one sentence that Claude cut. It also reports a problem in t
 
 ## The Stop hook
 
-The Stop hook runs each time Claude tries to end a turn. If the turn changed prose in a `.md` or `.html` file, the hook makes Claude send the new text to a subagent that never saw the earlier version. This check is the newcomer read.
+While it is on, the Stop hook runs each time Claude tries to end a turn. If the turn changed prose in a `.md` or `.html` file, the hook makes Claude send the new text to a subagent that never saw the earlier version. This check is the newcomer read.
 
 This example is a second run, with the same draft and the same message. The first run used the flag `--no-session-persistence`, so Claude Code saved no transcript. The Stop hook reads the transcript to find what the turn changed. Without the transcript it had an error and let the turn end, as [Hooks](hooks.md#the-stop-hook) says it does. The second run left that flag out.
 
@@ -116,7 +116,7 @@ claude -p --plugin-dir <repo> --setting-sources project,local \
   "Agent" "Task" "Skill" -- "de-claude this file: draft.md"
 ```
 
-The run for the Stop hook used the same command with 2 differences: it has no `--no-session-persistence` flag, and its list of allowed tools also has `"Bash(cp:*)"`.
+The run for the Stop hook used the same command with 2 differences: it has no `--no-session-persistence` flag, and its list of allowed tools also has `"Bash(cp:*)"`. To repeat that run, put `FRESH_EYES=1` in front of `claude`, because the Stop hook is off until that variable is `1`.
 
 The example for the reminder hook used this command in each of the 2 folders:
 

@@ -10,7 +10,7 @@ read goes to a subagent.
     python3 fresh_eyes.py packet FILE [FILE ...]   # write a packet of these files, print its path and the prompt
     python3 fresh_eyes.py hook                       # Stop hook: reads the hook JSON on stdin
 
-As a Stop hook (the tagore plugin wires it): when the turn changed visible prose in a .md or .html file, the stop is
+As a Stop hook (the tagore plugin wires it; off unless FRESH_EYES=1): when the turn changed visible prose in a .md or .html file, the stop is
 blocked once with a packet of the changed sections as they now stand and the prompt to send a subagent. A read
 counts only if its Agent prompt carries MARK and was sent after the last write to those files. Changed files are
 found through git where they sit in a repository (commits made since the turn began, and uncommitted edits written
@@ -20,7 +20,7 @@ transcripts, memory files, anything under a Log, Changelog, History or Release n
 (ERRORS.md, PLAN.md); text written for agents to read (_AGENT_FILES and _AGENT_DIRS: CLAUDE.md, AGENTS.md, SKILL.md,
 GLOSSARY.md, .claude/, docs/adr/, wayfinder's .scratch/ and the like); generated text (_site/, tools.html,
 blog/index.html, feed.xml, <!--gen:NAME--> regions); edits that change no visible prose; and changes under MIN_PROSE
-characters, such as a typo or a link. Every run appends a line to LOG, which is how to tell whether the hook fires in
+characters, such as a typo or a link. Every run with FRESH_EYES=1 appends a line to LOG, which is how to tell whether the hook fires in
 a given environment. Fails open: an error never blocks. packet leaves out the same files and folders. Standard library only.
 """
 
@@ -467,7 +467,9 @@ def _log(rec: dict) -> None:
 
 
 def hook() -> int:
-    """Stop hook. Prints a block decision or nothing; always exits 0."""
+    """Stop hook, off unless FRESH_EYES=1. Prints a block decision or nothing; always exits 0."""
+    if os.environ.get("FRESH_EYES") != "1":
+        return 0
     rec = {"at": datetime.now().isoformat(timespec="seconds"), "cwd": os.getcwd()}
     try:
         d = json.load(sys.stdin)

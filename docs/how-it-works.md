@@ -12,7 +12,7 @@ tagore has 3 parts: the `fair-copy` skill, the Stop hook and the `straight-talk`
 | Part | Text that it works on | When it runs |
 |---|---|---|
 | [The `fair-copy` skill](fair-copy.md) | Docs | When you ask for it, and by itself when the task is prose for a reader |
-| [The Stop hook](hooks.md#the-stop-hook) | `.md` and `.html` files that changed during the turn | Each time Claude tries to end a turn |
+| [The Stop hook](hooks.md#the-stop-hook) | `.md` and `.html` files that changed during the turn | Each time Claude tries to end a turn, while the `FRESH_EYES` environment variable is `1` |
 | [The `straight-talk` output style](straight-talk.md) | Replies | With every request, while the style is on |
 | [The reminder hook](hooks.md#the-reminder-hook) | Replies | Each time you send a message, while the `outputStyle` setting is `tagore:straight-talk` |
 
@@ -26,7 +26,7 @@ Neither the `fair-copy` skill nor the Stop hook works on a file in a folder name
 2. The `fair-copy` skill looks for the sentence patterns that make text read as model-written. A script finds the known patterns with regex. A model checks the title, the headers, the first sentence, the last sentence of each section and each one-sentence paragraph for patterns that regex cannot find. [Network calls and files written](network-and-files.md) says which model.
 3. Claude rewrites each flagged sentence so that it states its point plainly.
 4. The script `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented. A hedge is a phrase that limits how sure a claim is.
-5. When Claude tries to end the turn, the Stop hook checks whether the turn changed prose in a `.md` or `.html` file. If it did, a subagent that never saw the earlier version reads the new text as a newcomer. The subagent lists each phrase that a newcomer would not understand, and Claude fixes each phrase or says why it stays.
+5. If you [turned on the Stop hook](hooks.md#turn-the-stop-hook-on), the hook runs when Claude tries to end the turn. It checks whether the turn changed prose in a `.md` or `.html` file. If it did, a subagent that never saw the earlier version reads the new text as a newcomer. The subagent lists each phrase that a newcomer would not understand, and Claude fixes each phrase or says why it stays.
 
 [The `fair-copy` skill](fair-copy.md) gives steps 2 to 4 in full. The skill and the Stop hook check different things. The skill checks how each sentence sounds and that the rewrite kept every fact that the reader needs. The Stop hook checks that a reader with no context understands the text.
 
