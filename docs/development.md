@@ -9,11 +9,12 @@ Each skill keeps all of its files in its own folder under `skills/`. Its hooks a
 ```
 .claude-plugin/plugin.json               the plugin manifest
 .claude-plugin/marketplace.json          the catalog that /plugin marketplace add reads
-skills/fair-copy/SKILL.md                the skill
+skills/fair-copy/SKILL.md                the fair-copy skill
 skills/fair-copy/hooks/                  the Stop hook config
-skills/fair-copy/scripts/                the scripts that the skill and the Stop hook run
-skills/fair-copy/references/             the pattern list and the notes that the skill reads
-skills/fair-copy/tests/                  the tests of the skill
+skills/fair-copy/scripts/                the scripts that fair-copy and the Stop hook run
+skills/fair-copy/references/             the pattern list and the notes that fair-copy reads
+skills/fair-copy/tests/                  the tests of fair-copy
+skills/send-ready/SKILL.md               the send-ready skill
 styles/straight-talk/straight-talk.md    the output style
 styles/straight-talk/hooks/              the reminder hook config
 styles/straight-talk/scripts/            the reminder hook

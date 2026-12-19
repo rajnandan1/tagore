@@ -14,10 +14,11 @@ import sys
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "style_reminder.py"
+STYLE_FILE = Path(__file__).resolve().parent.parent / "straight-talk.md"
 STYLE = "tagore:straight-talk"
 REMINDER = (
-    "straight-talk is on: less is more, answer first, keep numbers and conditions exact, "
-    "define each new term, and finish with one next action.\n"
+    "straight-talk is on: model what the user knows and will infer, less is more, answer first, "
+    "keep numbers and conditions exact, define each new term, and finish with one next action.\n"
 )
 
 
@@ -88,3 +89,7 @@ def test_config_dir_replaces_the_home_settings_file(tmp_path):
 def test_config_dir_with_another_style_prints_nothing(tmp_path):
     result = run_hook(tmp_path, user={"outputStyle": STYLE}, config_dir={"outputStyle": "default"})
     assert result.stdout == ""
+
+
+def test_style_file_stays_within_5000_bytes():
+    assert len(STYLE_FILE.read_bytes()) <= 5000

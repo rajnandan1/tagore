@@ -1,12 +1,13 @@
 # The `straight-talk` output style
 
-`straight-talk` is an output style. An output style is a file of instructions that Claude Code sends to Claude with every request. This one covers replies, which are the text that Claude writes to you in the session. Docs stay with the `fair-copy` skill.
+`straight-talk` is an output style. An output style is a file of instructions that Claude Code sends to Claude with every request. This one covers replies, which are the text that Claude writes to you in the session. Messages stay with the `send-ready` skill, and docs stay with the `fair-copy` skill.
 
 With the style on, Claude follows these rules in each reply:
 
+- Claude models your perspective: it skips what you already know, supplies what you lack because you did not see its tool calls or files, separates its working steps from the reply, and states limits so a short answer does not imply work it did not do.
 - The answer, the result or a warning comes in the first sentence.
 - Each number keeps its unit and its scope, and Claude says what it did not check.
-- Less is more. If a reader gets the idea at a glance, the reply stops, and an example comes before its explanation. A fact that you need to decide or act stays.
+- Less is more. Claude optimizes for clarity per word, stops once you get the idea at a glance, and shows an example before explaining, without cutting facts, clarity or naturalness.
 - Each new term gets a definition in one short clause, and one thing keeps one name.
 - Two ideas that depend on each other share one sentence, joined by the word that says how they connect, such as "because", "although", "but" or "so".
 - Each sentence asks at most one question, and the reply ends with the question that blocks the work or with one next action.
