@@ -1,22 +1,20 @@
 # The `straight-talk` output style
 
-`straight-talk` is an output style. An output style is a file of instructions that Claude Code sends to Claude with every request. This one covers replies, which are the text that Claude writes to you in the session. Messages stay with the `send-ready` skill, and docs stay with the `fair-copy` skill.
+`straight-talk` is an output style: a file of instructions Claude Code attaches to every request. It shapes replies written to you inside the session, while outbound messages go to [`send-ready`](send-ready.md) and standing docs stay with [`fair-copy`](fair-copy.md).
 
-With the style on, Claude follows these rules in each reply:
+While the style is active, Claude follows these rules in every reply:
 
-- Claude models your perspective: it skips what you already know, supplies what you lack because you did not see its tool calls or files, separates its working steps from the reply, and states limits so a short answer does not imply work it did not do.
-- The answer, the result or a warning comes in the first sentence.
-- Each number keeps its unit and its scope, and Claude says what it did not check.
-- Less is more. Claude optimizes for clarity per word, stops once you get the idea at a glance, and shows an example before explaining, without cutting facts, clarity or naturalness.
-- Each new term gets a definition in one short clause, and one thing keeps one name.
-- Two ideas that depend on each other share one sentence, joined by the word that says how they connect, such as "because", "although", "but" or "so".
-- Each sentence asks at most one question, and the reply ends with the question that blocks the work or with one next action.
-- The reply has no em dashes, no "it's not X, it's Y", no list of three for rhythm and no decorative emoji, and bold marks only the label at the start of a list item.
+- Model your perspective: skip what you already know, supply what you missed from unseen tool calls and files, separate working steps from the reply, and state limits so a short answer never implies unrun checks or unmade changes.
+- Put the answer, result or warning in the first sentence.
+- Keep units and conditions attached to every number, and state what was not checked.
+- Optimize for clarity per word: stop once the idea lands at a glance and show an example before explaining, without cutting facts, clarity or naturalness.
+- Define new terms in one short clause at first use, and stick to one name per concept.
+- Join two dependent ideas in one sentence using the word that links them ("because", "although", "but" or "so").
+- Ask at most one question per sentence, and finish on the blocking question or one concrete next action.
+- Avoid em dashes, "it's not X, it's Y", rhythm lists of three and decorative emoji, and reserve bold for short labels at the start of list items.
 
-To turn the style on, run `/output-style tagore:straight-talk`. To turn it off, run `/output-style default`. Each command takes effect from your next message. Claude Code saves the choice in the project's `.claude/settings.local.json`. To use the style in every project, set `"outputStyle": "tagore:straight-talk"` in `~/.claude/settings.json`.
+Switch the style on with `/output-style tagore:straight-talk` and back off with `/output-style default`; either change takes effect on your next message and is saved in the project's `.claude/settings.local.json`. To enable it across all projects, add `"outputStyle": "tagore:straight-talk"` to `~/.claude/settings.json`.
 
-Claude Code keeps one output style active at a time, so `straight-talk` replaces the style that you had, such as the built-in Concise style. It sets no word or line limit. A custom style drops Claude Code's built-in coding instructions unless its file sets `keep-coding-instructions: true`. This file sets it, so Claude codes the same way as before.
+Claude Code activates only one output style at a time, so `straight-talk` replaces whatever you had set (such as the built-in Concise style) without imposing a hard word or line cap. Because a custom style normally drops Claude Code's built-in coding instructions, `styles/straight-talk/straight-talk.md` sets `keep-coding-instructions: true` so coding behavior stays intact.
 
-The style is an instruction to Claude, and nothing enforces it. The style file is `styles/straight-talk/straight-talk.md`. tagore keeps it at or under 5,000 bytes, because Claude Code sends it with every request.
-
-In a long session, Claude can drift away from the rules of the style. [The reminder hook](hooks.md#the-reminder-hook) adds one line on each turn to bring them back.
+Claude Code sends `styles/straight-talk/straight-talk.md` with every request, so tagore caps the file at 5,000 bytes (enforced in tests). Because an output style is guidance rather than a hard check, [the reminder hook](hooks.md#the-reminder-hook) injects a one-line recap on every turn to prevent drift in long sessions.

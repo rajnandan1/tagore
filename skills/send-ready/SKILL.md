@@ -2,7 +2,7 @@
 name: send-ready
 description: Load when drafting, revising or checking a message addressed to another person or another agent before it is sent or posted, such as an email, Slack or chat message, PR or issue comment, stakeholder update, customer reply or agent handoff prompt. Also use when the user says "make this send-ready", "check this before I send it", "tighten this message" or runs `/tagore:send-ready`. Models the recipient's perspective, keeps private crafting context out of the message by default, runs a fresh-subagent clarity and inference loop with a new subagent on each round, and shortens the message until further compression would hurt clarity, completeness or naturalness. Do not use for Claude's own replies to the user in the session (covered by `straight-talk`), for long-form docs or essays (covered by `fair-copy`), or for files in a `.scratch/` or `scratch/` folder.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Send ready
@@ -77,29 +77,29 @@ Draft:
 [DRAFT]
 """
 
-Read this once as the recipient and report 4 things:
+Read this once as the recipient in this channel and report 4 things:
 1. Playback: state in your own words every concrete detail, implication and intended action you understand from this message.
-2. Gaps and ambiguity: list any phrase that is unclear, missing a needed detail or would make you ask a follow-up question before acting.
+2. Gaps and ambiguity: list only genuine blockers that would cause a real recipient in this channel to misread the message, take the wrong action or need clarification before acting. Ignore trivial nitpicks resolved by the channel (such as calendar dates on a same-week Slack message).
 3. Unintended inferences: list anything you read between the lines (implied blame, unstated promises, wider scope, or internal context or motives that seem to have leaked).
 4. Verdict: state whether you can understand and act on this message with zero clarification.
 
 Report only; do not rewrite the message.
 ```
 
-Compare the subagent's playback against your real intent:
-- If the subagent missed a detail, misread an implication, inferred the wrong action, flagged an ambiguity or picked up leaked private context, revise the draft and test again.
-- **Spawn a new subagent on every round.** Never resume or reuse a subagent from an earlier round, because it has already seen the prior draft and is no longer a fresh reader.
-- Stop when a fresh subagent plays back every detail, implication and intended action accurately with zero clarification needed, or after **3 clarity rounds**. If a gap remains after 3 rounds, stop and report it to the user, because the missing fact or decision likely belongs to them.
-- Where no subagent tool exists, read the draft cold yourself from top to bottom, write out the 4 sections, and state in your summary that the read was not independent.
+Compare the subagent's playback against your real intent, and separate two kinds of findings:
+- **Wording gaps** (ambiguity, missed details, unintended inferences or leaked context you can fix from the facts you already have): revise the draft and test again with a **brand-new subagent**. Never resume or reuse a subagent from an earlier round, because it has already seen the prior draft and is no longer a fresh reader.
+- **Missing facts only the user can supply** (questions the source material never answered, such as unstated status, policy or scope): do not invent answers and do not burn extra rounds shuffling wording around them. Note them for the user and move on once no wording gaps remain.
+
+Stop Step 3 when a fresh subagent reports no wording gaps (even if user-owned questions remain), or after **3 clarity rounds**. Where no subagent tool exists, read the draft cold yourself from top to bottom, write out the 4 sections, and state in your summary that the read was not independent.
 
 ### 4. Shorten and retest loop
 
-Once Step 3 passes, shorten the draft to maximize clarity per character:
+Once no wording gaps remain in Step 3 (even if you still have open questions for the user), shorten the draft to maximize clarity per character:
 - Cut filler, unneeded framing, repeated facts and clauses whose meaning another sentence already carries.
 - If nothing can be cut without losing clarity, completeness or naturalness, skip the retest and move to Step 5.
 - Otherwise, test the shorter draft with another **brand-new subagent** using the same prompt from Step 3.
 - Keep the shorter version only when the fresh subagent still recovers every detail, implication and intended action cleanly **and** the message still reads naturally.
-- Stop as soon as a cut hurts clarity, completeness or naturalness, or after **2 compression rounds**. Revert any cut that failed the check and keep the last version that passed.
+- Stop as soon as a cut hurts clarity, completeness or naturalness, or after **2 compression rounds**. Revert any cut that failed the check and keep the last version that passed. Never change wording after the final retest without either retesting or saying in the summary that the last tweak was not retested.
 
 Do not compress syntax past the point of easy reading. Never pack 3 or more nouns into a stack, turn a noun into an ad-hoc verb, drop *that* where two noun phrases collide, or strip ordinary courtesy until the message sounds abrupt or robotic (`fair-copy` Entries 53 to 56). Shorter text that takes longer to parse is worse.
 

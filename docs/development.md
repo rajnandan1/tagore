@@ -1,10 +1,10 @@
 # Development
 
-This page is for people who change tagore. It covers the layout of the [tagore repository](https://github.com/rajnandan1/tagore), the tests and the build of this site.
+This reference covers repository layout, tests and the local docs build for anyone modifying [tagore](https://github.com/rajnandan1/tagore).
 
 ## Layout
 
-Each skill keeps all of its files in its own folder under `skills/`. Its hooks are in that folder too. An output style keeps its files in its own folder under `styles/` in the same way. `.claude-plugin/plugin.json` lists each hook file in its `"hooks"` array and the style file in `"outputStyles"`.
+Every skill lives in its own folder under `skills/` alongside any hooks it owns, and output styles follow the same convention under `styles/`. `.claude-plugin/plugin.json` registers each hook file in `"hooks"` and the output style path in `"outputStyles"`.
 
 ```
 .claude-plugin/plugin.json               the plugin manifest
@@ -26,34 +26,34 @@ overrides/main.html                      the link preview tags of this site
 evidence/                                the writing samples and scores behind skills/fair-copy/references/models/
 ```
 
-To add a skill, add a folder `skills/<name>/` with a `SKILL.md`. To add a hook, put its file in that skill's `hooks/` folder and add its path to the `"hooks"` array. To add a style, add a folder `styles/<name>/` with the style file, and set its path in `"outputStyles"` in `plugin.json`, which takes one path or an array of paths. For each release, raise `version` in both `plugin.json` and `marketplace.json`.
+Extending the plugin follows three conventions: new skills go in `skills/<name>/SKILL.md` (with any hook config under `hooks/` registered in `plugin.json`'s `"hooks"` array), new output styles go under `styles/<name>/` and are referenced in `"outputStyles"` (which accepts one path or an array), and every release bumps `version` in both `plugin.json` and `marketplace.json`.
 
 ## Tests
 
-From the repository root, run `uvx pytest skills/fair-copy/tests styles/straight-talk/tests`. If pytest is installed, `python3 -m pytest skills/fair-copy/tests styles/straight-talk/tests` also works.
+From the repository root, run `uvx pytest skills/fair-copy/tests styles/straight-talk/tests` (or `python3 -m pytest` with the same paths if pytest is installed).
 
 ## This site
 
-The pages of this site are the Markdown files in `docs/`. MkDocs, a tool that turns Markdown files into a website, builds them with the Material theme. The config is `mkdocs.yml`, and you need `uvx` to run MkDocs.
+The docs site builds from `docs/` using MkDocs with the Material theme (`mkdocs.yml`), run via `uvx`.
 
-To see the site while you edit it, run this command from the repository root. It prints the address of the site.
+Preview locally while editing (prints the local URL):
 
 ```
 uvx --with mkdocs-material==9.8.2 mkdocs serve
 ```
 
-To build the site into `_site/`, run this command. With `--strict`, the build fails on a broken link between pages.
+Build into `_site/` and fail on broken internal links:
 
 ```
 uvx --with mkdocs-material==9.8.2 mkdocs build --strict
 ```
 
-`docs/logo` is a symbolic link to `assets/logo/`, so the site uses the same logo files as the README.
+`docs/logo` is a symbolic link to `assets/logo/` so the README and the website share one copy of the brand assets.
 
-The Credit page of the site has no text of its own. `docs/credit.md` holds one include line, and MkDocs puts the Credit section of the README in its place. The 2 marker comments in the README show where that section starts and ends. So a change to the credit goes in the README only. The Examples page takes each block of run text from a file in `evidence/examples/` in the same way.
+`docs/credit.md` contains a single snippet include pointing to the marker comments around the Credit section in `README.md`, so credit edits happen in `README.md` alone. `docs/examples.md` pulls its captured run logs from `evidence/examples/` the same way.
 
-Each page of the site loads the Google Analytics script that rajnandan.com uses. `extra_javascript` in `mkdocs.yml` lists the script, and `docs/javascripts/analytics.js` holds its settings.
+Every page loads the Google Analytics script configured for rajnandan.com (`extra_javascript` in `mkdocs.yml` and settings in `docs/javascripts/analytics.js`).
 
-The workflow `.github/workflows/docs.yml` builds the site and publishes it to GitHub Pages on each push to `main` that changes `docs/`, `assets/logo/`, `mkdocs.yml`, `README.md`, `evidence/examples/` or the workflow file.
+Pushing to `main` triggers `.github/workflows/docs.yml` to rebuild and deploy to GitHub Pages whenever `docs/`, `assets/logo/`, `mkdocs.yml`, `README.md`, `evidence/examples/` or the workflow file changes.
 
-Material for MkDocs reaches its end of life on May 5, 2027. Its successor, Zensical, reads the same `mkdocs.yml`, but Zensical 0.1.3 does not copy the files behind the `docs/logo` link.
+Material for MkDocs reaches end of life on May 5, 2027. Its successor, Zensical, reads the same `mkdocs.yml`, though Zensical 0.1.3 does not yet follow the `docs/logo` symlink when copying assets.

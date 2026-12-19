@@ -1,29 +1,27 @@
 # Hooks
 
-A hook is a command that Claude Code runs at a fixed point in a session. tagore has 2 hooks:
+Claude Code runs hooks automatically at fixed points in a session. tagore registers 2 hooks:
 
-- [The Stop hook](#the-stop-hook) is off until you turn it on. While it is on, it runs each time Claude tries to end a turn. If the turn changed a doc, the hook makes Claude send the new text to a fresh subagent.
-- [The reminder hook](#the-reminder-hook) runs each time you send a message. While the `straight-talk` output style is on, it reminds Claude of 6 rules of the style.
-
-The reminder hook is on while the plugin is enabled.
+- [The Stop hook](#the-stop-hook) stays off until you enable it. Once on, it checks each turn where Claude edited a doc and asks a fresh subagent to read the updated text as a newcomer.
+- [The reminder hook](#the-reminder-hook) fires on every message you send and reminds Claude of 6 `straight-talk` rules while that output style is active. It stays active whenever the plugin is enabled.
 
 ## The Stop hook
 
-While it is on, the Stop hook runs `skills/fair-copy/scripts/fresh_eyes.py` each time Claude tries to end a turn. It is off until you [turn it on](#turn-the-stop-hook-on). A turn starts with your last message. If the turn changed prose in a doc, the hook makes Claude send that prose to a subagent that never saw the earlier version. This check is the newcomer read. The hook needs `python3`, and it uses `git` for files in a git repository.
+When enabled, the Stop hook executes `skills/fair-copy/scripts/fresh_eyes.py` whenever Claude tries to finish a turn (everything since your last message). If the turn edited prose in a doc, the hook requires a newcomer read by a subagent that never saw an earlier draft. It requires `python3`, plus `git` for repositories.
 
-1. It looks for `.md` and `.html` files that changed during the turn. In a git repository, it counts commits made during the turn, uncommitted edits and new files. It checks the repository in the folder where Claude Code started and each repository one folder below it. Outside git repositories, it checks files saved during the turn, up to 4 folders deep in the folder where Claude Code started.
-2. Only visible prose counts. Code blocks, inline code, HTML tags, scripts, styles and HTML comments do not count.
-3. It skips some files, folders and parts of files. Examples are changelogs, generated pages, `CLAUDE.md` and everything in `.claude/`. [Files that the Stop hook skips](skipped-files.md) gives the full list.
-4. It blocks the end of the turn when 2 conditions are true: 20 or more characters of prose were added, removed or rewritten in total across all changed files, and Claude did not send a subagent a prompt that contains `FRESH-EYES READ` after the last change. The hook writes a packet file to `/tmp/fresh-eyes/`. For a Markdown file, the packet holds each changed section whole. For an HTML file, it holds the visible text within 25 lines of each change. Then the hook gives Claude the `FRESH-EYES READ` prompt to send.
-5. Claude sends that prompt to a subagent. The subagent runs on Sonnet 5.5. To use another model, name it in your message to Claude, such as "do the newcomer read on Opus". The subagent reads only the packet and lists each phrase that a newcomer would not understand or would infer differently. Claude fixes each phrase or says why it stays.
+1. **Change discovery:** the hook scans `.md` and `.html` files modified during the turn. Inside git repositories (the starting directory and any repo one level below it), it checks commits made during the turn, uncommitted edits and new files; outside git, it checks files saved during the turn up to 4 directories deep.
+2. **Visible prose only:** code blocks, inline code, HTML tags, scripts, styles and HTML comments are stripped before counting changes.
+3. **Exclusions:** changelogs, generated pages, `CLAUDE.md`, `.claude/` contents and other agent-facing files are ignored ([Files that the Stop hook skips](skipped-files.md) has the complete list).
+4. **Blocking condition:** the hook blocks once if at least 20 characters of prose changed across those files and Claude has not yet sent a subagent prompt containing `FRESH-EYES READ` since the last edit. It writes a packet file under `/tmp/fresh-eyes/` holding each changed Markdown section whole (or visible text within 25 lines of each HTML edit) and returns the verbatim prompt for Claude to send.
+5. **Newcomer read:** Claude dispatches that prompt to a subagent on Sonnet 5.5 (unless you named another model, such as "do the newcomer read on Opus"). Reading only the packet, the subagent lists phrases a newcomer would stumble on or infer differently, and Claude fixes each point or explains why it stands.
 
-The hook blocks at most once per turn. If Claude tries to end the turn again without the read, the turn ends. If the hook itself has an error, it lets the turn end.
+Blocking happens at most once per turn: if Claude tries to end the turn again without running the read, or if the hook encounters an error, the turn finishes normally.
 
-To make a packet of a whole `.md` or `.html` file at any time, run `python3 skills/fair-copy/scripts/fresh_eyes.py packet <file>` from the root of a clone of the [tagore repository](https://github.com/rajnandan1/tagore). The command leaves out the files that [Files that the Stop hook skips](skipped-files.md) lists, and it names each file that it left out. It prints the packet path and the prompt. Give that prompt to a subagent to get the newcomer read.
+You can also build a full-file packet manually from a clone of [tagore](https://github.com/rajnandan1/tagore) with `python3 skills/fair-copy/scripts/fresh_eyes.py packet <file>`. It applies the same [skip list](skipped-files.md), names any file it omitted, and prints the packet path alongside the subagent prompt.
 
 ### Turn the Stop hook on
 
-The Stop hook is off until the `FRESH_EYES` environment variable is `1`. While it is off, the hook exits at once and writes nothing. To turn it on in every project, add this `env` key to `~/.claude/settings.json`. If the file already has an `env` key, add the `"FRESH_EYES": "1"` line inside that key instead.
+The Stop hook stays silent and writes nothing until `FRESH_EYES` is set to `"1"`. For every project, add an `env` block to `~/.claude/settings.json` (or add `"FRESH_EYES": "1"` to an existing `env` block):
 
 ```json
 {
@@ -33,22 +31,22 @@ The Stop hook is off until the `FRESH_EYES` environment variable is `1`. While i
 }
 ```
 
-To turn it on in one project only, add the same key to `.claude/settings.local.json` in that project. To turn it on for everyone who works on that project, add it to `.claude/settings.json` instead. Claude Code passes the variables in `env` to the hooks that it runs, and it applies a change to the file when you save it. To turn the hook off again, set the value to `"0"`.
+Use `.claude/settings.local.json` for a single personal project, or commit the same key to `.claude/settings.json` to enable it for everyone on a repo. Claude Code forwards `env` values to hooks as soon as you save the file; set the value to `"0"` to switch it back off.
 
-While the hook is on, each run adds one line to `~/.claude/fresh-eyes-log.jsonl`. So a new line in that file after Claude ends a turn shows that the hook ran.
+While active, every hook run appends one JSON line to `~/.claude/fresh-eyes-log.jsonl` so you can confirm that the hook fired after a turn.
 
 ## The reminder hook
 
-Claude reads the [`straight-talk` output style](straight-talk.md) at the start of a session, and in a long session it can drift away from the rules. Claude Code already adds a short line on each turn that says the style is active (seen on Claude Code 2.1.330). The reminder hook adds a second line, which names 6 rules:
+Claude reads [`straight-talk`](straight-talk.md) at session start and can drift over a long conversation. Alongside Claude Code's built-in active-style notice (observed on Claude Code 2.1.330), the reminder hook injects a single line naming 6 rules:
 
 ```
 straight-talk is on: model what the user knows and will infer, less is more, answer first, keep numbers and conditions exact, define each new term, and finish with one next action.
 ```
 
-The hook runs `styles/straight-talk/scripts/style_reminder.py` each time you send a message. It needs `python3`. It prints the line only when the `outputStyle` setting is `tagore:straight-talk`. Claude Code adds the line to what Claude reads, and it does not show the line to you. To find that setting, it reads these 3 files in order and takes the first one that sets `outputStyle`:
+Each time you send a message, `styles/straight-talk/scripts/style_reminder.py` (requiring `python3`) prints that line into Claude's context (hidden from your chat view) only when `outputStyle` resolves to `tagore:straight-talk`. It checks 3 settings files in order and stops at the first one that defines `outputStyle`:
 
 1. `.claude/settings.local.json` in the project
 2. `.claude/settings.json` in the project
-3. `~/.claude/settings.json`, or `settings.json` in the folder that the `CLAUDE_CONFIG_DIR` environment variable names, when it is set
+3. `~/.claude/settings.json` (or `settings.json` inside `CLAUDE_CONFIG_DIR` when set)
 
-The hook has a limit in 3 cases. It cannot see a style that an organization policy sets, a style that another plugin turns on for every user, or a style that the `--settings` flag sets on the command line. In those cases it can print the line although `straight-talk` is not the active style, or stay silent although it is. If the hook has an error, it prints nothing, and your message goes through. The hook has no switch of its own. It is on while the plugin is enabled, and outside those 3 cases it stays silent while the style is off.
+Three cases sit outside what those files show: an organization policy, another plugin setting a global style, or a `--settings` CLI flag. In those situations the hook may print the reminder when another style is active or stay quiet when `straight-talk` is on. Any read or parse error fails silent so your message always goes through. The hook has no separate toggle; it stays active while the plugin is enabled and stays quiet whenever `straight-talk` is off outside those 3 cases.

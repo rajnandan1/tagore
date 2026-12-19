@@ -1,33 +1,29 @@
 # Quick start
 
-This page installs tagore and uses each of its 4 parts once. You need Claude Code. tagore has 2 hooks, which are commands that Claude Code runs at fixed points in a session. Both hooks need `python3`, and one of them, the Stop hook, uses `git` for files in a git repository.
+This walkthrough installs tagore and tries each of its 4 parts once in Claude Code. Both bundled hooks require `python3`, and the Stop hook also uses `git` inside git repositories.
 
 ## 1. Install the plugin
 
-Run these 2 commands in Claude Code:
+Run these 2 commands inside Claude Code:
 
 ```
 /plugin marketplace add rajnandan1/tagore
 /plugin install tagore@tagore
 ```
 
-To try it for one session, clone the [tagore repository](https://github.com/rajnandan1/tagore) and start Claude Code with `claude --plugin-dir /path/to/tagore`.
+For a one-session trial without installing, clone [tagore](https://github.com/rajnandan1/tagore) and launch Claude Code with `claude --plugin-dir /path/to/tagore`.
 
 ## 2. Rewrite a draft with `fair-copy`
 
-Give Claude a draft and say "de-claude this", "humanize this" or "this reads like AI", or run `/tagore:fair-copy`. If you paste the draft into the session, Claude returns the rewritten text. If you name a file, Claude rewrites the file in place and reports a summary of the changes.
-
-[The `fair-copy` skill](fair-copy.md) lists the 5 steps that the skill follows.
+Hand Claude a draft and ask it to "de-claude this", "humanize this" or "this reads like AI", or call `/tagore:fair-copy`. Pasted text comes back rewritten in chat; a file path is edited in place with a short change summary. See [the `fair-copy` guide](fair-copy.md) for all 5 steps.
 
 ## 3. Prepare an outbound message with `send-ready`
 
-Give Claude context and say "make this send-ready" or "check this before I send it", or run `/tagore:send-ready`. Claude models what the recipient knows and should not know, keeps private context out of the message, tests the draft with a fresh subagent on every round until every detail, implication and intended action is clear, and shortens the text until further cuts would hurt clarity or naturalness.
+Share your context and ask Claude to "make this send-ready" or "check this before I send it", or call `/tagore:send-ready`. Claude models what the recipient knows and should not know, keeps private context out by default, runs fresh subagents until wording is unambiguous, and trims filler until further cuts would hurt clarity or naturalness. See [the `send-ready` guide](send-ready.md) for all 5 steps.
 
-[The `send-ready` skill](send-ready.md) lists the 5 steps that the skill follows.
+## 4. Enable the Stop hook for changed docs
 
-## 4. Let the Stop hook check a file that Claude changed
-
-The Stop hook is off until you turn it on. To turn it on in every project, add this `env` key to `~/.claude/settings.json`. If the file already has an `env` key, add the `"FRESH_EYES": "1"` line inside that key instead.
+The Stop hook stays off by default. Enable it globally by adding `"FRESH_EYES": "1"` inside the `env` block of `~/.claude/settings.json`:
 
 ```json
 {
@@ -37,26 +33,22 @@ The Stop hook is off until you turn it on. To turn it on in every project, add t
 }
 ```
 
-Then ask Claude to write or change a `.md` or `.html` file. When Claude tries to end the turn, the Stop hook looks for prose that changed during the turn. If 20 or more characters of prose changed, the hook makes Claude send the new text to a subagent. A subagent is a separate Claude that Claude starts for one task, and this one never saw the earlier version of the text. The subagent lists each phrase that a reader new to the project would not understand, and Claude fixes each phrase or says why it stays.
+Next, have Claude write or edit at least 20 characters of prose in a `.md` or `.html` file. When Claude tries to end the turn, the hook intercepts once and requires a fresh subagent (one that never saw the previous draft) to read the updated text as a newcomer, report anything confusing or misread, and let Claude fix or explain each point. [Hooks](hooks.md#the-stop-hook) lists which files count, when it stays quiet and how to enable it per project.
 
-[Hooks](hooks.md#the-stop-hook) says which files count, when the hook stays silent and how to turn it on in one project only.
+## 5. Enable the `straight-talk` output style
 
-## 5. Turn on the output style
-
-Run this command:
+Run:
 
 ```
 /output-style tagore:straight-talk
 ```
 
-From your next message, Claude models what you know and will infer, stops once you have the idea, puts the answer in the first sentence of each reply, keeps numbers exact, defines each new term and ends with one next action. To turn the style off, run `/output-style default`.
+Starting with your next message, Claude models what you already know and might infer, leads with the answer, keeps numbers exact, defines unfamiliar terms and closes with one next action. Switch back anytime with `/output-style default`.
 
-[The `straight-talk` output style](straight-talk.md) gives the rules and says how to use the style in every project.
+[The `straight-talk` output style](straight-talk.md) covers all rules and global setup.
 
-## Update tagore
+## Update or disable tagore
 
-To get a new version, run `claude plugin marketplace update tagore`, then `claude plugin update tagore@tagore`, then restart Claude Code.
+Pull a newer release with `claude plugin marketplace update tagore`, then `claude plugin update tagore@tagore`, then restart Claude Code.
 
-## Turn tagore off
-
-To turn it off, run `claude plugin disable tagore@tagore`. This turns off the skills, the hooks and the output style together.
+Disable the skills, hooks and output style together with `claude plugin disable tagore@tagore`.
