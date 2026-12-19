@@ -1,21 +1,21 @@
 # The `fair-copy` skill
 
-A skill is a folder of instructions and scripts that Claude loads for one kind of task. The `fair-copy` skill rewrites the sentence patterns that make text read as model-written. Examples are "it's not X, it's Y", headers that state a verdict, and one-line closers that sound like a moral. Then the skill checks that the rewrite kept every fact that the reader needs.
+`fair-copy` is a skill (a bundle of instructions and scripts loaded for a specific task) that rewrites sentence patterns typical of model-generated prose (such as "it's not X, it's Y", conclusion-style headers and aphoristic closers) and then checks that the rewrite kept every claim the reader needs.
 
 ## Call the skill
 
-Say "de-claude this", "humanize this" or "this reads like AI", or run `/tagore:fair-copy`. The skill also loads by itself when the task is prose for a reader: a PR description, commit message, README, doc, report or release note. It does not touch fiction, poetry, code or quoted text. For an outbound message to another person or agent where perspective, private context and tight wording matter, use [the `send-ready` skill](send-ready.md) first.
+Ask Claude to "de-claude this", "humanize this" or "this reads like AI", or call `/tagore:fair-copy`. The skill also loads automatically when the deliverable is standing prose for other people: a PR description, commit message, README, doc, report or release note. It leaves fiction, poetry, code and quoted text alone. For an outbound message to another person or agent where perspective, disclosure boundaries and tight wording matter, start with [`send-ready`](send-ready.md).
 
 ## The 5 steps of the skill
 
-The skill works in this order. The scripts are in `skills/fair-copy/scripts/`.
+The skill runs in order using the scripts in `skills/fair-copy/scripts/`:
 
-1. Claude reads the whole draft and writes down the one point that the draft must make.
-2. `prose_lint.py` finds the known patterns with regex and prints their line numbers.
-3. `prose_review.py` sends the title, the headers, the first sentence, the last sentence of each section and each one-sentence paragraph to a model. The model checks them for patterns that regex cannot find, such as a header that states a verdict.
-4. Claude rewrites each flagged sentence so that it states its point plainly. It also applies "less is more": it stops once the reader has the idea and shows an example before it explains. It cuts what the reader does not need and keeps each fact that the reader needs. It cuts a paragraph that could move unchanged into another writer's piece on the same topic, or asks the author for what only they know. When two short sentences imply a cause or a contrast that no word states, Claude joins them with the word that links them, such as "because" or "but", only when the draft says what the link is.
-5. `prose_diff.py` compares the rewrite with the draft. It lists the numbers, names, quotes, links and hedges that the rewrite lost or invented. A loss is fine only when the reader does not need the lost text.
+1. **Find the point:** Claude reads the entire draft and states in one sentence what the reader should take away.
+2. **Mechanical scan:** `prose_lint.py` flags known lexical patterns with regex and prints line numbers.
+3. **Structural review:** `prose_review.py` sends the title, headers, opening sentence, section closers and isolated one-sentence paragraphs to a model to catch structural tells regex cannot see (such as headers stating conclusions instead of topics).
+4. **Rewrite:** Claude rewrites each flagged sentence to state its claim directly and applies "less is more": it stops once the reader has the idea and places examples before explanations. It trims unneeded explanation while keeping every fact required to act, drops generic paragraphs that could move unchanged into another author's piece (or asks the author for specifics), and joins unlinked sentence pairs with "because", "although", "but" or "so" only when the draft supports that link.
+5. **Preservation diff:** `prose_diff.py` compares the rewrite against the source for dropped or invented numbers, names, quotes, links and hedges. Dropping text is allowed only when the reader did not need it.
 
-Before step 4, Claude can also run `prose_rank.py`. It ranks the sentences by how much each one acts out a finding instead of stating it.
+Between steps 3 and 4, Claude can also run `prose_rank.py` to sort sentences by how strongly they stage a finding rather than state it.
 
-Step 3 sends text to a model API when an API key is set. `prose_rank.py` downloads a model from Hugging Face. [Network calls and files written](network-and-files.md) gives the details.
+Step 3 calls a model API when an API key is configured, and `prose_rank.py` downloads a Hugging Face model; see [Network calls and files written](network-and-files.md) for details.
