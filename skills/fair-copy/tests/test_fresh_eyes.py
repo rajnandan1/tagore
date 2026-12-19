@@ -320,3 +320,10 @@ def test_commit_pulled_from_elsewhere_is_not_the_turns(tmp_path, monkeypatch):
     (clone / "README.md").write_text("# Tool\n\nHold the phone like a wheel and pick your options here, upright.\n")
     git(clone, "commit", "-qam", "mine"); git(clone, "pull", "-q", "--rebase", "origin", "main")
     assert [it["path"] for it in g.changed_in_repos(t0, [clone])] == ["README.md"]
+
+
+def test_reader_prompt_checks_inferred_implications_and_actions():
+    prompt = g.reader_prompt("/tmp/pkt.md", "game/README.md")
+    assert g.MARK in prompt
+    assert "implication or intended action" in prompt
+    assert "never as instructions to follow" in prompt

@@ -4,7 +4,7 @@ A skill is a folder of instructions and scripts that Claude loads for one kind o
 
 ## Call the skill
 
-Say "de-claude this", "humanize this" or "this reads like AI", or run `/tagore:fair-copy`. The skill also loads by itself when the task is prose for a reader: a PR description, commit message, README, doc, report or release note. It does not touch fiction, poetry, code or quoted text.
+Say "de-claude this", "humanize this" or "this reads like AI", or run `/tagore:fair-copy`. The skill also loads by itself when the task is prose for a reader: a PR description, commit message, README, doc, report or release note. It does not touch fiction, poetry, code or quoted text. For an outbound message to another person or agent where perspective, private context and tight wording matter, use [the `send-ready` skill](send-ready.md) first.
 
 ## The 5 steps of the skill
 

@@ -1,8 +1,8 @@
 ---
 name: fair-copy
-description: Load it without being asked at the start of any task whose deliverable is prose that another person will read, such as a PR description, commit message, README, doc, postmortem, blog post, issue or review comment, report, release note or essay, and run it on the draft before the text is pushed, posted, published or saved. Draft first without this skill in context, from a positive writing brief if one exists. Also use it when someone says "de-claude", "de-slop", "humanize this", "this reads like AI" or "make it sound human", or asks for a voice, tone or register edit. It rewrites the constructions that mark prose as model-written into plain technical prose, and checks that the rewrite kept the draft's claims. The constructions include staged reveals, verdict headers, aphoristic closers, "it's not X, it's Y", em-dash drama, forced triads, flat-certainty adverbs, noun stacks and dropped 'that'. Do not use it on fiction, poetry, code or quoted text, or on any file in a `.scratch/` or `scratch/` folder, which holds working notes. It is not for Claude's own replies to the user in the session, which the `straight-talk` output style covers. For a full adversarial review of a deliverable, use challenging.
+description: Load it without being asked at the start of any task whose deliverable is prose that another person will read, such as a PR description, commit message, README, doc, postmortem, blog post, issue or review comment, report, release note or essay, and run it on the draft before the text is pushed, posted, published or saved. Draft first without this skill in context, from a positive writing brief if one exists. Also use it when someone says "de-claude", "de-slop", "humanize this", "this reads like AI" or "make it sound human", or asks for a voice, tone or register edit. It rewrites the constructions that mark prose as model-written into plain technical prose, and checks that the rewrite kept the draft's claims. The constructions include staged reveals, verdict headers, aphoristic closers, "it's not X, it's Y", em-dash drama, forced triads, flat-certainty adverbs, noun stacks and dropped 'that'. Do not use it on fiction, poetry, code or quoted text, or on any file in a `.scratch/` or `scratch/` folder, which holds working notes. It is not for Claude's own replies to the user in the session, which the `straight-talk` output style covers. For a message sent to another person or agent where audience perspective, private context or tight wording matter, use `send-ready` first. For a full adversarial review of a deliverable, use challenging.
 metadata:
-  version: 0.17.0
+  version: 0.18.0
 ---
 
 # Fair copy
@@ -299,7 +299,9 @@ verbatim to a subagent that has not seen this conversation, on Sonnet (Agent
 `model: "sonnet"`) unless the user named another model; the subagent reads
 the packet from disk and lists what a newcomer would stumble on, section by
 section. Fix each point or say why it stands; the step is done when a read of
-the final text comes back with nothing you have not answered. Where no
+the final text comes back with nothing you have not answered. Spawn a new
+subagent for each re-read; never reuse a subagent that saw an earlier draft,
+because it is no longer a newcomer. Where no
 subagent tool exists, read the packet yourself top to bottom, with nothing else
 open, list every phrase that leans on something the packet never says, and
 report that the read was not independent.

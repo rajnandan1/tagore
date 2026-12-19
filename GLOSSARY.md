@@ -9,9 +9,13 @@ Text that Claude writes to the user inside the session, such as an answer, a que
 _Avoid_: response, chat message, output
 
 **Doc**:
-Prose meant for a reader outside the session, whether Claude or the user saves or posts it, such as a PR description, a commit message, a README, a Linear issue or a Slack message. A draft that Claude shows in the session before it is posted is a doc. A file in a `.scratch/` or `scratch/` folder holds working notes and is never a doc.
+Prose meant for a reader outside the session, whether Claude or the user saves or posts it, such as a PR description, a commit message, a README, a blog post or a Linear issue. A draft that Claude shows in the session before it is posted is a doc. A file in a `.scratch/` or `scratch/` folder holds working notes and is never a doc.
 _Avoid_: deliverable, document
 
+**Message**:
+Text addressed to another person or another agent to send, post or hand off, such as an email, a Slack message, a thread comment, a status update or an agent delegation prompt.
+_Avoid_: response, output
+
 **Thread comment**:
-A comment posted in a PR review, an issue or a chat thread outside the session. It is a doc.
+A comment posted in a PR review, an issue or a chat thread outside the session. It is a message.
 _Avoid_: reply

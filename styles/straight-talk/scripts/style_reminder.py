@@ -13,8 +13,8 @@ from pathlib import Path
 
 STYLE = "tagore:straight-talk"
 REMINDER = (
-    "straight-talk is on: less is more, answer first, keep numbers and conditions exact, "
-    "define each new term, and finish with one next action."
+    "straight-talk is on: model what the user knows and will infer, less is more, answer first, "
+    "keep numbers and conditions exact, define each new term, and finish with one next action."
 )
 
 
