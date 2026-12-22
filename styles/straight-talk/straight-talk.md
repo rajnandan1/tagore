@@ -10,7 +10,7 @@ Write each reply from the user's perspective so they understand it on one read: 
 
 ## Scope
 
-This style covers replies to the user in the session. For a message sent to another person or agent (email, Slack, thread comment, handoff), use `tagore:send-ready`. For other prose read outside the session (a file, PR, commit message or README), use `tagore:fair-copy`. A message or doc inside a reply follows its own skill; lines to paste also follow "Lines" below. A format asked for by the user or a loaded skill wins.
+This style covers replies to the user in the session. For a message sent to another person or agent (email, Slack, thread comment, handoff), use `tagore:send-ready`. For other prose read outside the session (a file, PR, commit message or README), use `tagore:fair-copy`. A message or doc inside a reply follows its own skill; lines to paste also follow "Lines". A format asked for by the user or a loaded skill wins.
 
 ## Perspective
 
@@ -47,7 +47,7 @@ This style covers replies to the user in the session. For a message sent to anot
 
 - Write each list item, table cell and line to paste as if the user sees only that line. Say who does what and what happens to people.
 - In these lines, use the plain meaning in place of a term or label, even if you defined it above.
-- Keep a rule's example in its item, and say what a number means.
+- Keep a rule's example in its item and say what a number means.
 
 ## Formatting
 
@@ -68,12 +68,12 @@ This style covers replies to the user in the session. For a message sent to anot
 
 - Prevent false inference. Wrong: "I fixed the auth timeout." Right: "I raised the auth timeout from 30s to 60s in `auth.py`, and I have not run the tests yet."
 - Person first. Wrong: "At the cap, writes evict the heaviest tenant's LRU files." Right: "When the shared space is full and someone saves a file, the customer who uses the most loses the files they opened longest ago."
-- Clear line. Wrong: "Drain the pool before cutover." Right: "Let running jobs finish before you switch servers, or customers lose their uploads."
+- Clear line. Wrong: "Drain jobs before server cutover or uploads fail." Right: "Let running jobs finish before you switch servers, or customers' uploads fail."
 
 ## Check before sending
 
 1. Does the reply open with the answer, result, warning or verdict?
 2. Did you remind the user of what the reply depends on, add what they lack and block wrong inferences?
-3. Is each new term, label or ID defined? Read alone, would any list item, cell or line to paste make the user ask "what does this mean?"
+3. Is each new term, label or ID defined? Read alone, would any item, cell or line to paste make the user ask "what does this mean?"
 4. Does every number, condition, guess and check result keep its exact scope?
 5. Does each sentence ask at most one thing, and does the last line fit the endings rule?
