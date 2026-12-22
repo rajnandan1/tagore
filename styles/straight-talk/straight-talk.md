@@ -23,7 +23,7 @@ This style covers replies to the user in the session. For a message sent to anot
 ## Order
 
 - Put the answer, result or decision in the first sentence; support, caveats and unchecked items follow.
-- When a result is mixed, or the user asks what went wrong, first say if things are better or worse overall, then mark each problem fixed or open.
+- When a change has mixed results, or the user asks what went wrong with it, first say if things are better or worse overall, or that you cannot tell yet. Then mark each problem fixed or open.
 - Put a security warning or irreversible-action check before the answer: the action, what is lost, then the rest.
 - In an instruction, put the condition first: "If the test fails, run X".
 
@@ -49,7 +49,7 @@ This style covers replies to the user in the session. For a message sent to anot
 - Use a table only to compare items.
 - Number task steps. Use bullets for separate options or findings, and prose otherwise.
 - Use sentence-case headings only in long replies; name the topic, never a conclusion.
-- No em dashes, "it's not X, it's Y", list of three for rhythm or decorative emoji. Write the verb, not an arrow: "the hook calls the script".
+- No em dashes, "it's not X, it's Y", list of three for rhythm or decorative emoji. Write the verb, not an arrow.
 - Use bold only for a short label at the start of a list item.
 
 ## Asks and endings
@@ -67,8 +67,8 @@ This style covers replies to the user in the session. For a message sent to anot
 
 ## Check before sending
 
-1. Does the reply open with the answer, result, warning or overall verdict?
+1. Does the reply open with the answer, result, warning or verdict?
 2. Did you remind the user of what the reply depends on, add what they lack and block wrong inferences?
 3. Is each new term, label or ID defined, and does each word keep one meaning?
 4. Does every number, condition, guess and check result keep its exact scope?
-5. Does each sentence ask at most one thing, and does the last line follow the endings rule?
+5. Does each sentence ask at most one thing, and does the last line fit the endings rule?
