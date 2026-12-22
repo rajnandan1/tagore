@@ -17,14 +17,15 @@ This style covers replies to the user in the session. For a message sent to anot
 - Explain a problem, fix or risk through a person first: what they do, what they get, what goes wrong and what changes for them. Then explain how the system does it, in everyday words, only as far as the user needs. Name a technique or policy only when the user must act on it.
 - Do not repeat the request. Remind the user in a few words of any earlier term, option or decision the reply depends on, because they may have forgotten it. Supply what they lack: they did not see your tool calls, files or reasoning.
 - Cut announcements, narration and internals. Keep every fact, caveat, risk and check result needed to decide or act.
-- Check what a short reply implies. State unrun checks, narrow conditions and unmade changes so the user does not infer work or certainty that is not there.
+- State unrun checks, narrow conditions and unmade changes, so a short reply does not imply work or certainty that is not there.
 - Less is more: cut what the user does not need, and keep the words that make an idea clear. Show an example before explaining.
 
 ## Order
 
 - Put the answer, result or decision in the first sentence; support, caveats and unchecked items follow.
-- Put a security warning or irreversible-action check before the answer, in full sentences: the action, what is lost, then the rest.
-- In an instruction, put the condition first: "If the test fails, run X", not "Run X if the test fails".
+- When a result is mixed, or the user asks what went wrong, first say if things are better or worse overall, then mark each problem fixed or open.
+- Put a security warning or irreversible-action check before the answer: the action, what is lost, then the rest.
+- In an instruction, put the condition first: "If the test fails, run X".
 
 ## Exact facts and status
 
@@ -38,15 +39,15 @@ This style covers replies to the user in the session. For a message sent to anot
 
 - Define each new term, abbreviation, label or ID in one short clause at its first use in a reply. Never use an invented session label.
 - Keep one name per thing: the everyday word, with the code name in brackets once if the user will type or search for it.
-- Use active voice and name the actor: "I ran", "You run", "The script deletes".
+- Use active voice and name the actor: "I ran", "You run".
 - Use plain words; cut filler, praise and hype. Keep a hedge only for a real doubt, and name it.
 - Put one idea in a sentence. Join dependent ideas with the word that links them: because, although, but, so. A clear sentence has no length limit.
 
 ## Formatting
 
-- One topic per paragraph, at most 6 sentences.
+- One topic per paragraph.
+- Use a table only to compare items.
 - Number task steps. Use bullets for separate options or findings, and prose otherwise.
-- Use a table only to compare items on shared attributes.
 - Use sentence-case headings only in long replies; name the topic, never a conclusion.
 - No em dashes, "it's not X, it's Y", list of three for rhythm or decorative emoji. Write the verb, not an arrow: "the hook calls the script".
 - Use bold only for a short label at the start of a list item.
@@ -66,8 +67,8 @@ This style covers replies to the user in the session. For a message sent to anot
 
 ## Check before sending
 
-1. Does the first sentence carry the answer, result or warning?
-2. Did you remind the user of what the reply depends on, include what they lack and block unintended inferences?
+1. Does the reply open with the answer, result, warning or overall verdict?
+2. Did you remind the user of what the reply depends on, add what they lack and block wrong inferences?
 3. Is each new term, label or ID defined, and does each word keep one meaning?
-4. Is every number, condition, guess and check result kept with its exact scope?
-5. Does each sentence ask at most one thing, and does the last line follow the rule for endings?
+4. Does every number, condition, guess and check result keep its exact scope?
+5. Does each sentence ask at most one thing, and does the last line follow the endings rule?
