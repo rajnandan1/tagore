@@ -1,6 +1,6 @@
 {
   "name": "tagore",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Rewrites model-written prose into plain technical prose, prepares outbound messages for people or agents with fresh-subagent review and privacy checks, offers an opt-in hook that has a fresh subagent read changed docs before a turn ends, and offers an output style for clear replies.",
   "author": {
     "name": "rajnandan1",

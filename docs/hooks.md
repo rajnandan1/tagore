@@ -3,7 +3,7 @@
 Claude Code runs hooks automatically at fixed points in a session. tagore registers 2 hooks:
 
 - [The Stop hook](#the-stop-hook) stays off until you enable it. Once on, it checks each turn where Claude edited a doc and asks a fresh subagent to read the updated text as a newcomer.
-- [The reminder hook](#the-reminder-hook) fires on every message you send and reminds Claude of 6 `straight-talk` rules while that output style is active. It stays active whenever the plugin is enabled.
+- [The reminder hook](#the-reminder-hook) fires on every message you send and reminds Claude of 7 `straight-talk` rules while that output style is active. It stays active whenever the plugin is enabled.
 
 ## The Stop hook
 
@@ -37,10 +37,10 @@ While active, every hook run appends one JSON line to `~/.claude/fresh-eyes-log.
 
 ## The reminder hook
 
-Claude reads [`straight-talk`](straight-talk.md) at session start and can drift over a long conversation. Alongside Claude Code's built-in active-style notice (observed on Claude Code 2.1.330), the reminder hook injects a single line naming 6 rules:
+Claude reads [`straight-talk`](straight-talk.md) at session start and can drift over a long conversation. Alongside Claude Code's built-in active-style notice (observed on Claude Code 2.1.330), the reminder hook injects a single line naming 7 rules:
 
 ```
-straight-talk is on: model what the user knows and will infer, less is more, answer first, keep numbers and conditions exact, define each new term, and finish with one next action.
+straight-talk is on: model what the user knows and will infer, remind them of earlier terms, less is more, answer first, keep numbers and conditions exact, define each new term, and finish with one next action.
 ```
 
 Each time you send a message, `styles/straight-talk/scripts/style_reminder.py` (requiring `python3`) prints that line into Claude's context (hidden from your chat view) only when `outputStyle` resolves to `tagore:straight-talk`. It checks 3 settings files in order and stops at the first one that defines `outputStyle`:

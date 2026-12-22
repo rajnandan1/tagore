@@ -44,6 +44,6 @@ For outbound messages, `send-ready` runs a pre-send pass before anything leaves 
 
 ## Replies
 
-An output style is a set of instructions Claude Code includes with every request. While `straight-talk` is active, Claude models what you already know and might infer, puts the answer first, keeps numbers and conditions exact, defines unfamiliar terms at first use, stops once the point lands and closes with one next action.
+An output style is a set of instructions Claude Code includes with every request. While `straight-talk` is active, Claude models what you already know and might infer, puts the answer first, explains a problem through what happens to a person, reminds you of earlier terms the reply depends on, keeps numbers and conditions exact, defines unfamiliar terms and closes with one next action.
 
-Because Claude Code sends an output style as guidance rather than a hard gate, long sessions can drift away from it. The reminder hook appends a one-line recap of 6 core rules each time you send a message ([Hooks](hooks.md#the-reminder-hook) shows the exact line).
+Because Claude Code sends an output style as guidance rather than a hard gate, long sessions can drift away from it. The reminder hook appends a one-line recap of 7 core rules each time you send a message ([Hooks](hooks.md#the-reminder-hook) shows the exact line).
