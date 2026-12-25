@@ -1,8 +1,8 @@
 ---
 name: fair-copy
-description: Load it without being asked at the start of any task whose deliverable is prose that another person will read, such as a PR description, commit message, README, doc, postmortem, blog post, issue or review comment, report, release note or essay, and run it on the draft before the text is pushed, posted, published or saved. Draft first without this skill in context, from a positive writing brief if one exists. Also use it when someone says "de-claude", "de-slop", "humanize this", "this reads like AI" or "make it sound human", or asks for a voice, tone or register edit. It rewrites the constructions that mark prose as model-written into plain technical prose, and checks that the rewrite kept the draft's claims. The constructions include staged reveals, verdict headers, aphoristic closers, "it's not X, it's Y", em-dash drama, forced triads, flat-certainty adverbs, noun stacks and dropped 'that'. Do not use it on fiction, poetry, code or quoted text, or on any file in a `.scratch/` or `scratch/` folder, which holds working notes. It is not for Claude's own replies to the user in the session, which the `straight-talk` output style covers. For a message sent to another person or agent where audience perspective, private context or tight wording matter, use `send-ready` first. For a full adversarial review of a deliverable, use challenging.
+description: Load it without being asked at the start of any task whose deliverable is prose that another person will read, such as a PR description, commit message, README, doc, postmortem, blog post, issue or review comment, report, release note or essay, and run it on the draft before the text is pushed, posted, published or saved. Draft first without this skill in context, from a positive writing brief if one exists. Also use it when someone says "de-claude", "de-slop", "humanize this", "this reads like AI" or "make it sound human", or asks for a voice, tone or register edit. It rewrites the constructions that mark prose as model-written into plain technical prose, and checks that the rewrite kept the draft's claims. The constructions include staged reveals, verdict headers, aphoristic closers, "it's not X, it's Y", em-dash drama, forced triads, flat-certainty adverbs, noun stacks and dropped 'that'. Do not use it on fiction, poetry, code or quoted text, or on any file in a `.scratch/` or `scratch/` folder, which holds working notes. It is not for the assistant's own replies to the user in the session, which the `straight-talk` output style covers. For a message sent to another person or agent where audience perspective, private context or tight wording matter, use `send-ready` first. For a full adversarial review of a deliverable, use challenging.
 metadata:
-  version: 0.18.0
+  version: 0.19.0
 ---
 
 # Fair copy
@@ -97,9 +97,9 @@ drafts, and what to check in your own rewrite when you are that model.
 | Sonnet 5.5, Haiku 5.5 | not yet profiled | Use the same tier's file as a prior and expect drift |
 | Fable 5.1, Fable 5.2 | `models/fable.md` | Bolded list leads and takeaways; 5.2 drafts carry less of the register |
 
-When Claude is cleaning its own draft, one file covers both sections; run step
-2b in a subagent or separate context. When the author is unknown or human, skip
-the profiles.
+When you edit your own draft, one file covers both sections. Run step 2b in
+a separate context. Skip the profiles for humans, unknown authors and models
+with no profile, including Codex models.
 
 On any model's draft, check the opening for a contents-list standfirst (entry
 42): *here's what happened, and what we should have measured*.
@@ -119,8 +119,15 @@ the current draft is not.
 
 ## Workflow
 
-Script paths below are relative to this skill's directory. From any other
-working directory, prefix them with `/mnt/skills/user/fair-copy/`.
+Resolve `scripts/`, `references/` and `assets/` from the directory that contains
+this `SKILL.md`. Use the full path to each script, quoted to keep spaces intact.
+Keep the project as the working directory so draft paths and Git commands work.
+
+For each independent read, give a new subagent only the review prompt and
+the material it names. In Codex, use the default model and start without
+the parent conversation (`fork_turns="none"` when available). In Claude Code,
+use the Agent tool with `model: "sonnet"`. Respect a model the user specifies.
+If an independent read is unavailable, say so and follow the fallback below.
 
 **1. Read the whole piece before editing anything.** Tics carry factual errors.
 A sentence written to sound important is disproportionately likely to be wrong,
@@ -202,16 +209,16 @@ has the numbers.
 **2b. Run the structural review.**
 
 ```
-python3 scripts/prose_review.py DRAFT.md
+python3 scripts/prose_review.py DRAFT.md --emit-prompt
 ```
 
-This stage covers part of what the scan misses. It extracts the slots that regex
-cannot judge and sends only those to a model, along with the structural entries
-from `references/register.md`. The slots are every header, the opening sentence,
-each closing sentence and each isolated one-sentence paragraph. Sending slots
-instead of the whole document keeps the payload small enough to run on every
-draft. Use `--emit-prompt` where no API key is available, and `--slots` to see
-the extraction alone.
+In Codex, keep `--emit-prompt` and give the prompt to the independent reader.
+This keeps the script from sending text to an external API even if a key is
+present. In Claude Code, omit the flag to use the configured review API.
+
+The script selects every header, the opening sentence, each closing sentence
+and each isolated one-sentence paragraph. It pairs them with the structural
+entries from `references/register.md`. Use `--slots` to see the passages alone.
 
 The scan and the review catch different things. The scan finds a verdict header
 (entry 7) deterministically and over-flags commas, including the ones that belong
@@ -295,8 +302,10 @@ script leaves them out, with the other files the Stop hook skips, and names
 each file it left out. It writes the packet, a
 single Markdown file holding those files' text as it stands (Markdown whole,
 visible text only for HTML), and prints its path and a prompt. Send the prompt
-verbatim to a subagent that has not seen this conversation, on Sonnet (Agent
-`model: "sonnet"`) unless the user named another model; the subagent reads
+verbatim to a fresh subagent as described under Workflow. In Codex, if the tool
+accepts a task name, use `task_name="fresh_eyes"` for this step only. Use a
+new name such as `fresh_eyes_2` on each subsequent read. This lets the Stop
+hook recognize a request even when Codex hides the prompt. The subagent reads
 the packet from disk and lists what a newcomer would stumble on, section by
 section. Fix each point or say why it stands; the step is done when a read of
 the final text comes back with nothing you have not answered. Spawn a new
@@ -306,13 +315,9 @@ subagent tool exists, read the packet yourself top to bottom, with nothing else
 open, list every phrase that leans on something the packet never says, and
 report that the read was not independent.
 
-When this skill is installed as a plugin and the `FRESH_EYES` environment
-variable is `1`, a Stop hook enforces the step: a turn that changed visible
-prose in a `.md` or `.html` file cannot end until a subagent has been sent
-that prompt after the last edit to those files. It skips changelogs, Log
-sections, generated pages and edits under 20 characters of prose, and logs each
-run to `~/.claude/fresh-eyes-log.jsonl`, which shows whether the hook runs in a
-given environment.
+The optional Fresh Eyes Stop hook asks for a read once if the turn changed
+visible prose in a Markdown or HTML file and no reader got the prompt after
+the last edit. Standalone skill installs do not register hooks.
 
 **5. Check what the edit did.**
 

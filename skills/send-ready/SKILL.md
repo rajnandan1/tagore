@@ -1,8 +1,8 @@
 ---
 name: send-ready
-description: Load when drafting, revising or checking a message addressed to another person or another agent before it is sent or posted, such as an email, Slack or chat message, PR or issue comment, stakeholder update, customer reply or agent handoff prompt. Also use when the user says "make this send-ready", "check this before I send it", "tighten this message" or runs `/tagore:send-ready`. Models the recipient's perspective, keeps private crafting context out of the message by default, runs a fresh-subagent clarity and inference loop with a new subagent on each round, and shortens the message until further compression would hurt clarity, completeness or naturalness. Do not use for Claude's own replies to the user in the session (covered by `straight-talk`), for long-form docs or essays (covered by `fair-copy`), or for files in a `.scratch/` or `scratch/` folder.
+description: Load when drafting, revising or checking a message addressed to another person or another agent before it is sent or posted, such as an email, Slack or chat message, PR or issue comment, stakeholder update, customer reply or agent handoff prompt. Also use when the user says "make this send-ready", "check this before I send it", "tighten this message" or runs `/tagore:send-ready` or `$tagore:send-ready`. Models the recipient's perspective, keeps private crafting context out of the message by default, runs a fresh-subagent clarity and inference loop with a new subagent on each round, and shortens the message until further compression would hurt clarity, completeness or naturalness. Do not use for the assistant's own replies to the user in the session (covered by `straight-talk`), for long-form docs or essays (covered by `fair-copy`), or for files in a `.scratch/` or `scratch/` folder.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
 ---
 
 # Send ready
@@ -26,7 +26,7 @@ Use this skill for outbound messages to a specific person, group or agent: email
 Skip the subagent loop for a trivial one-line acknowledgment where nothing can be misread or leaked (such as "Running 5 minutes late"), but still run Step 1's privacy check.
 
 Do not use this skill on:
-- Claude's own replies to the user in the session (`straight-talk` covers those).
+- the assistant's own replies to the user in the session (`straight-talk` covers those).
 - Long-form prose or standing project docs such as READMEs, blog posts, essays or postmortems (`fair-copy` covers those).
 - Files in `.scratch/` or `scratch/` folders, which hold working notes.
 
@@ -59,7 +59,10 @@ Write or revise the message for the modeled recipient:
 
 ### 3. Fresh-agent clarity loop
 
-Have a **brand-new subagent** with no prior context review the message, on Sonnet (`model: "sonnet"`) unless the user named another model.
+Have a **brand-new subagent** review the message without the parent conversation.
+In Codex, use the default model and start a fresh context (`fork_turns="none"` when available).
+In Claude Code, use the Agent tool with `model: "sonnet"`. Respect a model the user specifies.
+If you cannot isolate the review from private context, use the fallback below.
 
 Give the subagent:
 - The draft message verbatim.
@@ -90,7 +93,7 @@ Compare the subagent's playback against your real intent, and separate two kinds
 - **Wording gaps** (ambiguity, missed details, unintended inferences or leaked context you can fix from the facts you already have): revise the draft and test again with a **brand-new subagent**. Never resume or reuse a subagent from an earlier round, because it has already seen the prior draft and is no longer a fresh reader.
 - **Missing facts only the user can supply** (questions the source material never answered, such as unstated status, policy or scope): do not invent answers and do not burn extra rounds shuffling wording around them. Note them for the user and move on once no wording gaps remain.
 
-Stop Step 3 when a fresh subagent reports no wording gaps (even if user-owned questions remain), or after **3 clarity rounds**. Where no subagent tool exists, read the draft cold yourself from top to bottom, write out the 4 sections, and state in your summary that the read was not independent.
+Stop Step 3 when a fresh subagent reports no wording gaps (even if user-owned questions remain), or after **3 clarity rounds**. If you cannot run an independent subagent, read the draft cold yourself from top to bottom, write out the 4 sections, and state in your summary that the read was not independent.
 
 ### 4. Shorten and retest loop
 
@@ -105,7 +108,7 @@ Do not compress syntax past the point of easy reading. Never pack 3 or more noun
 
 ### 5. Optional register pass
 
-- If the recipient is a person and the final message is longer than a few lines or still carries model-written sentence patterns (staged reveals, "it's not X, it's Y", forced lists of three, chatbot filler), run `tagore:fair-copy` in Embedded mode on the message. Confirm afterward that no private context slipped back in and the intended action did not shift.
+- If the recipient is a person and the final message is longer than a few lines or still carries model-written sentence patterns (staged reveals, "it's not X, it's Y", forced lists of three, chatbot filler), run `fair-copy` in Embedded mode on the message. Use `$tagore:fair-copy` in the Codex plugin, `$fair-copy` for a standalone Codex install or `/tagore:fair-copy` in Claude Code. Confirm afterward that no private context slipped back in and the intended action did not shift.
 - If the recipient is another agent, skip `fair-copy` and verify instead that inputs, boundaries, constraints and the expected output format are explicit.
 
 ## Check before returning
