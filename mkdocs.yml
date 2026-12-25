@@ -1,5 +1,5 @@
 site_name: tagore
-site_description: A Claude Code plugin for prose that other people read.
+site_description: A plugin for Claude Code and Codex that helps readers understand docs, messages and replies.
 site_url: https://tagore.rajnandan.com/
 repo_url: https://github.com/rajnandan1/tagore
 repo_name: rajnandan1/tagore

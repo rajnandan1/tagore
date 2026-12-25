@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tagore",
+  "version": "0.10.0",
+  "description": "Edit technical prose, prepare messages for their recipients and review changed docs with a fresh reader.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./codex/hooks.json",
+      "interface": {
+        "displayName": "Tagore",
+        "shortDescription": "Plain prose and a fresh reader for docs and messages",
+        "developerName": "rajnandan1",
+        "category": "Productivity",
+        "websiteURL": "https://tagore.rajnandan.com/",
+        "composerIcon": "./assets/logo/tagore-symbol.svg",
+        "logo": "./assets/logo/tagore-symbol.svg"
+      }
+    }
+  }
+}

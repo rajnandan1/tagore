@@ -4,19 +4,24 @@ This reference covers repository layout, tests and the local docs build for anyo
 
 ## Layout
 
-Every skill lives in its own folder under `skills/` alongside any hooks it owns, and output styles follow the same convention under `styles/`. `.claude-plugin/plugin.json` registers each hook file in `"hooks"` and the output style path in `"outputStyles"`.
+Codex and Claude Code share both skills and the text of the reply style. Each agent has its own plugin manifest and marketplace file. A manifest tells the agent which parts to load. A marketplace file tells it where to find the plugin.
 
 ```
-.claude-plugin/plugin.json               the plugin manifest
-.claude-plugin/marketplace.json          the catalog that /plugin marketplace add reads
+plugin.json                             the Codex manifest
+.agents/plugins/marketplace.json         the Codex marketplace
+codex/hooks.json                         the three Codex hook commands
+codex/hook.py                            the Codex settings and turn checks
+tests/test_codex.py                      the Codex tests
+.claude-plugin/plugin.json               the Claude Code manifest
+.claude-plugin/marketplace.json          the Claude Code marketplace
 skills/fair-copy/SKILL.md                the fair-copy skill
-skills/fair-copy/hooks/                  the Stop hook config
+skills/fair-copy/hooks/                  the Claude Code Stop hook config
 skills/fair-copy/scripts/                the scripts that fair-copy and the Stop hook run
 skills/fair-copy/references/             the pattern list and the notes that fair-copy reads
 skills/fair-copy/tests/                  the tests of fair-copy
 skills/send-ready/SKILL.md               the send-ready skill
 styles/straight-talk/straight-talk.md    the output style
-styles/straight-talk/hooks/              the reminder hook config
+styles/straight-talk/hooks/              the Claude Code reminder hook config
 styles/straight-talk/scripts/            the reminder hook
 styles/straight-talk/tests/              the test of the reminder hook
 docs/                                    the pages of this site
@@ -26,11 +31,28 @@ overrides/main.html                      the link preview tags of this site
 evidence/                                the writing samples and scores behind skills/fair-copy/references/models/
 ```
 
-Extending the plugin follows three conventions: new skills go in `skills/<name>/SKILL.md` (with any hook config under `hooks/` registered in `plugin.json`'s `"hooks"` array), new output styles go under `styles/<name>/` and are referenced in `"outputStyles"` (which accepts one path or an array), and every release bumps `version` in both `plugin.json` and `marketplace.json`.
+Both agents discover skills in `skills/<name>/SKILL.md`. Put Claude Code hook files in the matching `hooks/` folder and styles in `styles/<name>/`. Register them in `.claude-plugin/plugin.json` under `"hooks"` and `"outputStyles"`. The latter accepts a path or an array of paths. Codex reads `codex/hooks.json` through the `com.openai` extension in `plugin.json`. Both Stop hooks use `skills/fair-copy/scripts/fresh_eyes.py` to select text for review.
+
+For each release, update `version` in `plugin.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. The Codex marketplace file has no version field.
 
 ## Tests
 
-From the repository root, run `uvx pytest skills/fair-copy/tests styles/straight-talk/tests` (or `python3 -m pytest` with the same paths if pytest is installed).
+From the repository root, use `uvx` to test both agents. If you have pytest installed, replace `uvx pytest` with `python3 -m pytest`.
+
+```sh
+uvx pytest tests skills/fair-copy/tests styles/straight-talk/tests
+```
+
+The Codex tests use temporary folders with sample transcripts. They require Git and make no model calls. To check plugin discovery with the Codex CLI, run these commands from the repository root in a separate shell.
+
+```sh
+export CODEX_HOME="$(mktemp -d)"
+codex plugin marketplace add "$PWD"
+codex plugin add tagore@tagore
+codex plugin list
+```
+
+The list must include `tagore@tagore`. Close the shell to return to your usual Codex settings. The temporary folder stays on disk.
 
 ## This site
 

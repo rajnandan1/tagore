@@ -32,6 +32,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -181,10 +182,10 @@ def label(it: dict) -> str:
     return f"{Path(it['root']).name}/{it['path']}"
 
 
-def repos(extra: tuple[str, ...] = ()) -> list[Path]:
+def repos(roots: tuple[str, ...]) -> list[Path]:
     """Git repositories at, or directly under, each root."""
     seen, out = set(), []
-    for root in map(Path, (*extra, *REPO_ROOTS)):
+    for root in map(Path, roots):
         if not root.is_dir():
             continue
         try:
@@ -192,7 +193,7 @@ def repos(extra: tuple[str, ...] = ()) -> list[Path]:
         except OSError:
             continue
         for d in [root, *kids]:
-            if (d / ".git").exists() and d.resolve() not in seen:
+            if not d.is_symlink() and (d / ".git").exists() and d.resolve() not in seen:
                 seen.add(d.resolve())
                 out.append(d)
     return out
@@ -242,9 +243,9 @@ def changed_in_repos(t0: float, roots: list[Path]) -> list[dict]:
     items = []
     for repo in roots:
         own, committed = _commits_since(repo, t0)
-        dirty = {p for p in _git(repo, "diff", "HEAD", "--name-only", *GLOBS).split()
-                 if (repo / p).exists() and (repo / p).stat().st_mtime >= t0}
-        files = sorted(p for p in committed | dirty if (repo / p).exists())
+        dirty = {p for p in _git(repo, "diff", "HEAD", "--name-only", "-z", *GLOBS).split("\0")
+                 if p and (repo / p).is_file() and (repo / p).stat().st_mtime >= t0}
+        files = sorted(p for p in committed | dirty if (repo / p).is_file() and not (repo / p).is_symlink())
         if files:
             base = _git(repo, "rev-list", "-1", f"--before=@{int(t0)}", "HEAD").strip()
             if not base and own:        # the commit before the turn's first, when it exists in this clone
@@ -258,8 +259,10 @@ def changed_in_repos(t0: float, roots: list[Path]) -> list[dict]:
             else:                       # no commit from before the turn in this clone: read the files whole
                 items += [it for p in files if _DOC.search(p) and not _SKIP.search(p)
                           for it in [_whole(repo, p)] if it]
-        for p in _git(repo, "ls-files", "--others", "--exclude-standard", *GLOBS).split():
-            if _DOC.search(p) and not _SKIP.search(p) and (repo / p).stat().st_mtime >= t0:
+        for p in _git(repo, "ls-files", "--others", "--exclude-standard", "-z", *GLOBS).split("\0"):
+            if not _DOC.search(p) or _SKIP.search(p) or (repo / p).is_symlink():
+                continue
+            if (repo / p).is_file() and (repo / p).stat().st_mtime >= t0:
                 it = _whole(repo, p)
                 if it:
                     items.append(it)
@@ -294,7 +297,7 @@ def changed_outside_repos(t0: float, roots: tuple[str, ...]) -> list[dict]:
                 continue
             for f in files:
                 rel = str((here / f).relative_to(root))
-                if not _DOC.search(f) or _SKIP.search(rel):
+                if not _DOC.search(f) or _SKIP.search(rel) or (here / f).is_symlink():
                     continue
                 try:
                     if (here / f).stat().st_mtime < t0:
@@ -309,7 +312,7 @@ def changed_outside_repos(t0: float, roots: tuple[str, ...]) -> list[dict]:
 
 def changed_since(t0: float, cwd: str = "") -> list[dict]:
     extra = tuple(x for x in (cwd, os.environ.get("CLAUDE_PROJECT_DIR", "")) if x)
-    return changed_in_repos(t0, repos(extra)) + changed_outside_repos(t0, (*extra, *SCAN_ROOTS))
+    return changed_in_repos(t0, repos((*extra, *REPO_ROOTS))) + changed_outside_repos(t0, (*extra, *SCAN_ROOTS))
 
 
 # ------------------------------------------------------------------ packet
@@ -365,6 +368,14 @@ def packet(items: list[dict]) -> str:
     return "\n".join(parts)
 
 
+def write_packet(items: list[dict], folder: Path) -> Path:
+    """Two sessions can request a review in the same second."""
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, suffix=".md", delete=False) as f:
+        f.write(packet(items))
+    return Path(f.name)
+
+
 def reader_prompt(path: str, files: str) -> str:
     return (f"{MARK}. You are someone meeting this project for the first time. Read {path}: the sections of {files} "
             f"that were just written or changed, as they now stand. Read only that file, the way a newcomer would; do "
@@ -380,7 +391,7 @@ def reader_prompt(path: str, files: str) -> str:
 
 # ------------------------------------------------------------------ gate
 
-def _stamp(ts) -> float | None:
+def stamp(ts) -> float | None:
     try:
         return datetime.fromisoformat(str(ts).replace("Z", "+00:00")).timestamp()
     except ValueError:
@@ -389,7 +400,7 @@ def _stamp(ts) -> float | None:
 
 def turn_start(turn: list[dict]) -> float | None:
     for rec in turn:
-        t = _stamp(rec.get("timestamp")) if rec.get("timestamp") else None
+        t = stamp(rec.get("timestamp")) if rec.get("timestamp") else None
         if t is not None:
             return t - 5
     return None
@@ -404,7 +415,7 @@ def reader_at(turn: list[dict]) -> float | None:
         for b in (rec.get("message") or {}).get("content") or []:
             if (isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") in ("Agent", "Task")
                     and MARK in str((b.get("input") or {}).get("prompt", ""))):
-                at = _stamp(rec.get("timestamp")) or at
+                at = stamp(rec.get("timestamp")) or at
     return at
 
 
@@ -413,20 +424,22 @@ def gate(turn: list[dict], collect=changed_since, prefix: str = "fresh_eyes") ->
     t0 = turn_start(turn)
     if t0 is None:
         return None
-    items = collect(t0)
+    return review_request(collect(t0), reader_at(turn), prefix=prefix)
+
+
+def review_request(items: list[dict], read: float | None, *, prefix: str = "fresh_eyes",
+                   reviewer: str = 'an Agent subagent (general-purpose, model "sonnet" unless the user named another model)',
+                   out_dir: Path | None = None) -> str | None:
+    """Both hosts review the same sections. Each host identifies its turn and last reader."""
     if not items or sum(it["chars"] for it in items) < MIN_PROSE:
         return None
-    read = reader_at(turn)
     last = max((Path(it["root"]) / it["path"]).stat().st_mtime for it in items)
     if read is not None and read >= last:
         return None
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"{int(time.time())}.md"
-    out.write_text(packet(items))
+    out = write_packet(items, out_dir or OUT_DIR)
     files = ", ".join(label(it) for it in items)
     return (f"{prefix}: this turn changed reader-facing text in {files}. Before ending, have it read by someone who "
-            f"never saw the earlier version: an Agent subagent (general-purpose, model \"sonnet\" unless the user named "
-            f"another model) with this prompt, "
+            f"never saw the earlier version: {reviewer} with this prompt, "
             f"verbatim:\n\n{reader_prompt(str(out), files)}\n\nThen fix what it reports, or say in one line why a "
             f"point stands. Where no subagent tool exists, read the packet yourself as a newcomer and say that the "
             f"read was not independent.")
@@ -458,10 +471,10 @@ def turn_from(transcript: str) -> list[dict]:
     return recs
 
 
-def _log(rec: dict) -> None:
+def log_result(rec: dict, path: Path) -> None:
     try:
-        LOG.parent.mkdir(parents=True, exist_ok=True)
-        with LOG.open("a") as f:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with path.open("a") as f:
             f.write(json.dumps(rec) + "\n")
     except OSError:
         pass
@@ -488,7 +501,7 @@ def hook() -> int:
                 print(json.dumps({"decision": "block", "reason": msg}))
     except Exception as e:  # noqa: BLE001 - a hook fails open
         rec["result"] = f"error: {type(e).__name__}: {e}"
-    _log(rec)
+    log_result(rec, LOG)
     return 0
 
 
@@ -509,9 +522,7 @@ def main(argv: list[str]) -> int:
         if not items:
             print("no readable prose in those files", file=sys.stderr)
             return 1
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-        out = OUT_DIR / f"{int(time.time())}.md"
-        out.write_text(packet(items))
+        out = write_packet(items, OUT_DIR)
         print(out)
         print(reader_prompt(str(out), ", ".join(label(it) for it in items)))
         return 0

@@ -1,8 +1,10 @@
 # The `straight-talk` output style
 
-`straight-talk` is an output style: a file of instructions Claude Code attaches to every request. It shapes replies written to you inside the session, while outbound messages go to [`send-ready`](send-ready.md) and standing docs stay with [`fair-copy`](fair-copy.md).
+`straight-talk` is an optional set of instructions for replies in Claude Code and Codex. It shapes replies written to you inside the session, while outbound messages go to [`send-ready`](send-ready.md) and docs stay with [`fair-copy`](fair-copy.md).
 
-While the style is active, Claude follows these rules in every reply:
+In Codex, [enable the two style hooks](hooks.md#codex). Codex reads the same instructions at session start and receives a reminder with each prompt. To disable the style, set `"straight-talk": false` in `~/.codex/tagore.json` and start a new chat. If you set `TAGORE_STRAIGHT_TALK`, that variable takes priority.
+
+The style gives the assistant these rules for replies.
 
 - Start an explanation from what happens to a person: what they do, what goes wrong and what changes for them. How the system does it comes after that, if you need it.
 - Model your perspective: remind you in a few words of any earlier term, option or decision the reply depends on, supply what you missed from unseen tool calls and files, leave out working steps, and state limits so a short answer never implies unrun checks or unmade changes.
@@ -16,7 +18,7 @@ While the style is active, Claude follows these rules in every reply:
 - Ask at most one question per sentence, and finish on the blocking question or one concrete next action.
 - Avoid em dashes, "it's not X, it's Y", rhythm lists of three and decorative emoji, and reserve bold for short labels at the start of list items.
 
-Switch the style on with `/output-style tagore:straight-talk` and back off with `/output-style default`; either change takes effect on your next message and is saved in the project's `.claude/settings.local.json`. To enable it across all projects, add `"outputStyle": "tagore:straight-talk"` to `~/.claude/settings.json`.
+In Claude Code, switch the style on with `/output-style tagore:straight-talk` and back off with `/output-style default`; either change takes effect on your next message and is saved in the project's `.claude/settings.local.json`. To enable it across all projects, add `"outputStyle": "tagore:straight-talk"` to `~/.claude/settings.json`.
 
 Claude Code activates only one output style at a time, so `straight-talk` replaces whatever you had set (such as the built-in Concise style) without imposing a hard word or line cap. Because a custom style normally drops Claude Code's built-in coding instructions, `styles/straight-talk/straight-talk.md` sets `keep-coding-instructions: true` so coding behavior stays intact.
 

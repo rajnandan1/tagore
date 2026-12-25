@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 -I -B \"${PLUGIN_ROOT}/codex/hook.py\"", "timeout": 5 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 -I -B \"${PLUGIN_ROOT}/codex/hook.py\"", "timeout": 5 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 -I -B \"${PLUGIN_ROOT}/codex/hook.py\"", "timeout": 20 }] }
+    ]
+  }
+}

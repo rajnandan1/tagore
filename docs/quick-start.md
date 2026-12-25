@@ -1,10 +1,24 @@
 # Quick start
 
-This walkthrough installs tagore and tries each of its 4 parts once in Claude Code. Both bundled hooks require `python3`, and the Stop hook also uses `git` inside git repositories.
+This walkthrough covers Claude Code and Codex. The hooks and `fair-copy` scripts require `python3`. The Stop hook also uses `git` inside Git repositories.
 
 ## 1. Install the plugin
 
-Run these 2 commands inside Claude Code:
+### Codex
+
+Install Tagore with the Codex CLI.
+
+```sh
+codex plugin marketplace add rajnandan1/tagore
+codex plugin add tagore@tagore
+```
+
+In a new chat, use `$tagore:fair-copy` for a doc or `$tagore:send-ready` for a message.
+Both skills work without hooks. For automatic review requests or the reply style, [review and enable the optional hooks](hooks.md#codex).
+
+### Claude Code
+
+Run both commands inside Claude Code.
 
 ```
 /plugin marketplace add rajnandan1/tagore
@@ -15,15 +29,25 @@ For a one-session trial without installing, clone [tagore](https://github.com/ra
 
 ## 2. Rewrite a draft with `fair-copy`
 
-Hand Claude a draft and ask it to "de-claude this", "humanize this" or "this reads like AI", or call `/tagore:fair-copy`. Pasted text comes back rewritten in chat; a file path is edited in place with a short change summary. See [the `fair-copy` guide](fair-copy.md) for all 5 steps.
+In Codex, try `$tagore:fair-copy Tighten this draft and keep the numbers.` Include the draft with the request in either agent.
+
+In Claude Code, try `/tagore:fair-copy Tighten this draft and keep the numbers.`
+
+Both agents return a rewrite in chat for pasted text. If you give a file path, the assistant edits the file in place and summarizes the changes. See [the five steps](fair-copy.md).
 
 ## 3. Prepare an outbound message with `send-ready`
 
-Share your context and ask Claude to "make this send-ready" or "check this before I send it", or call `/tagore:send-ready`. Claude models what the recipient knows and should not know, keeps private context out by default, runs fresh subagents until wording is unambiguous, and trims filler until further cuts would hurt clarity or naturalness. See [the `send-ready` guide](send-ready.md) for all 5 steps.
+In Codex, try `$tagore:send-ready Check this message before I send it.` In either agent, include the recipient, context and any draft.
+
+In Claude Code, try `/tagore:send-ready Check this message before I send it.`
+
+Both agents return a draft for you to send. The [skill guide](send-ready.md) explains what stays private and how many reviews to expect.
 
 ## 4. Enable the Stop hook for changed docs
 
-The Stop hook stays off by default. Enable it globally by adding `"FRESH_EYES": "1"` inside the `env` block of `~/.claude/settings.json`:
+In Codex, [enable Fresh Eyes](hooks.md#codex) and ask Codex to edit a README. A change of at least 20 characters of visible prose can trigger a review.
+
+In Claude Code, the Stop hook stays off by default. Enable it globally by adding `"FRESH_EYES": "1"` inside the `env` block of `~/.claude/settings.json`:
 
 ```json
 {
@@ -33,22 +57,30 @@ The Stop hook stays off by default. Enable it globally by adding `"FRESH_EYES": 
 }
 ```
 
-Next, have Claude write or edit at least 20 characters of prose in a `.md` or `.html` file. When Claude tries to end the turn, the hook intercepts once and requires a fresh subagent (one that never saw the previous draft) to read the updated text as a newcomer, report anything confusing or misread, and let Claude fix or explain each point. [Hooks](hooks.md#the-stop-hook) lists which files count, when it stays quiet and how to enable it per project.
+Ask Claude to edit at least 20 characters of prose in a Markdown or HTML file.
+
+In both agents, the hook can request a review once per turn. A review request does not guarantee a completed review. Check the [log](network-and-files.md) for `"result": "blocked"`. This means the hook requested a review. [Hooks](hooks.md) lists which files count and when the hook stays quiet.
 
 ## 5. Enable the `straight-talk` output style
 
-Run:
+In Codex, [enable straight-talk](hooks.md#codex) and start a new chat.
+
+In Claude Code, select the style with this command.
 
 ```
 /output-style tagore:straight-talk
 ```
 
-Starting with your next message, Claude models what you already know and might infer, leads with the answer, keeps numbers exact, defines unfamiliar terms and closes with one next action. Switch back anytime with `/output-style default`.
+In either agent, try "What is a Git branch, and how do I create one?" Look for a definition first and a command at the end. In Claude Code, use `/output-style default` to return to the default style.
 
 [The `straight-talk` output style](straight-talk.md) covers all rules and global setup.
 
 ## Update or disable tagore
 
-Pull a newer release with `claude plugin marketplace update tagore`, then `claude plugin update tagore@tagore`, then restart Claude Code.
+To update the Codex installation from step 1, run `codex plugin marketplace upgrade tagore`, then `codex plugin add tagore@tagore`. Check the installed version with `codex plugin list`.
 
-Disable the skills, hooks and output style together with `claude plugin disable tagore@tagore`.
+In the Codex CLI, open `/plugins` and select Tagore to disable it. To keep the skills and disable only the hooks, change [the two settings](hooks.md#codex) in `tagore.json`.
+
+In Claude Code, pull a newer release with `claude plugin marketplace update tagore`, then `claude plugin update tagore@tagore`, then restart Claude Code.
+
+In Claude Code, disable the skills, hooks and output style together with `claude plugin disable tagore@tagore`.
