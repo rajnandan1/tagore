@@ -7,7 +7,7 @@ A hook is a command that runs at a specific point in a session. A subagent is a 
 
 ## Codex
 
-Both optional features are off by default, and the two skills work without them. The three Codex hooks require `python3`. Fresh Eyes also uses `git` inside Git repositories.
+Both optional features are off by default, and all three skills work without them. The three Codex hooks require `python3`. Fresh Eyes also uses `git` inside Git repositories.
 
 | Feature | Hooks to review | What you get |
 |---|---|---|

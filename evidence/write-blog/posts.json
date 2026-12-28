@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "1858516113983771006",
+    "url": "https://x.com/thedankoe/status/1858516113983771006",
+    "date": "2024-11-18",
+    "subject": "Learning through projects",
+    "format": "post",
+    "words": 350,
+    "likes": 189,
+    "bookmarks": 144,
+    "views": 18127,
+    "likes_per_1000_views": 10.426436,
+    "bookmarks_per_1000_views": 7.943951,
+    "reviewed": true,
+    "rea_evidence_id": "ev_39b09d0a02de92d8319f965ec722ec4f963c7f70f83c1fe4adfa15530dcdd3ce",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "9–13",
+      "reframe": "7–19",
+      "analogy": "7–17, 23–37",
+      "exercise": "27–44"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "1870141634291110158",
+    "url": "https://x.com/thedankoe/status/1870141634291110158",
+    "date": "2024-12-20",
+    "subject": null,
+    "format": "post",
+    "words": 392,
+    "likes": 136,
+    "bookmarks": 163,
+    "views": 14443,
+    "likes_per_1000_views": 9.416326,
+    "bookmarks_per_1000_views": 11.285744,
+    "reviewed": false,
+    "rea_evidence_id": null,
+    "features": null,
+    "locators": null,
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "1897996820716175735",
+    "url": "https://x.com/thedankoe/status/1897996820716175735",
+    "date": "2025-03-07",
+    "subject": "Research prompts",
+    "format": "post",
+    "words": 507,
+    "likes": 1499,
+    "bookmarks": 3684,
+    "views": 131292,
+    "likes_per_1000_views": 11.417299,
+    "bookmarks_per_1000_views": 28.059592,
+    "reviewed": true,
+    "rea_evidence_id": "ev_ad81d641ac6918bf967dd2fb8522a51d33ea4121f822f2e2947fe7f0b74ea58b",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 1,
+      "reframe": 0,
+      "analogy": 0,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "1",
+      "preview": "3–8, 13–81",
+      "exercise": "11–22, 46–81"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "1902373368609042851",
+    "url": "https://x.com/thedankoe/status/1902373368609042851",
+    "date": "2025-03-19",
+    "subject": "Repeat readers",
+    "format": "post",
+    "words": 384,
+    "likes": 775,
+    "bookmarks": 247,
+    "views": 59161,
+    "likes_per_1000_views": 13.099846,
+    "bookmarks_per_1000_views": 4.175048,
+    "reviewed": true,
+    "rea_evidence_id": "ev_17c47795c6bc1c312babc0d61145e62ff402d7cfa05d9adc40af578c4765174a",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 0,
+      "exercise": 0,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "5",
+      "reframe": "7–11"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "1920467474577043959",
+    "url": "https://x.com/thedankoe/status/1920467474577043959",
+    "date": "2025-05-08",
+    "subject": "Game-based goal planning",
+    "format": "post",
+    "words": 741,
+    "likes": 625,
+    "bookmarks": 745,
+    "views": 50785,
+    "likes_per_1000_views": 12.306783,
+    "bookmarks_per_1000_views": 14.669686,
+    "reviewed": true,
+    "rea_evidence_id": "ev_6cb37e2514532c5bb897bec68c2a3ad23819c8858c144cb8314ce6821176db6e",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 1,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "friction": "5, 9–13",
+      "preview": "5–13, 17–119",
+      "reframe": "62–65, 73–78",
+      "analogy": "44–54",
+      "exercise": "21–42, 91–107",
+      "callback": "1–3, 109–119"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "2006786301400592532",
+    "url": "https://x.com/thedankoe/status/2006786301400592532",
+    "date": "2026-01-01",
+    "subject": "Practice with AI",
+    "format": "post",
+    "words": 413,
+    "likes": 606,
+    "bookmarks": 266,
+    "views": 101083,
+    "likes_per_1000_views": 5.995073,
+    "bookmarks_per_1000_views": 2.631501,
+    "reviewed": true,
+    "rea_evidence_id": "ev_14cd67e528d6ccfe660058969ae537035632391108c80011f73b0ba3b5619d01",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 0,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "3–5",
+      "reframe": "5–9",
+      "analogy": "3–7"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "2009320195848872014",
+    "url": "https://x.com/thedankoe/status/2009320195848872014",
+    "date": "2026-01-08",
+    "subject": "Skills and independent decisions",
+    "format": "article",
+    "words": 4564,
+    "likes": 14451,
+    "bookmarks": 36640,
+    "views": 6572792,
+    "likes_per_1000_views": 2.198609,
+    "bookmarks_per_1000_views": 5.574496,
+    "reviewed": true,
+    "rea_evidence_id": "ev_6a616877c7511338c0b39a12c89b451ae30c4c553af7925ddf328dd84626dd06",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "4–10",
+      "reframe": "4–8, 127–151",
+      "analogy": "297–301",
+      "exercise": "305–313"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes",
+      "middle"
+    ]
+  },
+  {
+    "id": "2010042119121957316",
+    "url": "https://x.com/thedankoe/status/2010042119121957316",
+    "date": "2026-01-10",
+    "subject": "Multiple interests",
+    "format": "article",
+    "words": 5246,
+    "likes": 41824,
+    "bookmarks": 98105,
+    "views": 18856984,
+    "likes_per_1000_views": 2.217958,
+    "bookmarks_per_1000_views": 5.202582,
+    "reviewed": true,
+    "rea_evidence_id": "ev_81bfe08842fa2ae4756ac37bcdd42740ab56913c72cba0b9514da50001d0165d",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 1,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "4–16",
+      "experience": "18",
+      "reframe": "4, 94–98",
+      "analogy": "57–63",
+      "exercise": "391–411"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2011827303962329458",
+    "url": "https://x.com/thedankoe/status/2011827303962329458",
+    "date": "2026-01-15",
+    "subject": "Speaking clearly",
+    "format": "article",
+    "words": 2994,
+    "likes": 35973,
+    "bookmarks": 83356,
+    "views": 13553504,
+    "likes_per_1000_views": 2.654148,
+    "bookmarks_per_1000_views": 6.150144,
+    "reviewed": true,
+    "rea_evidence_id": "ev_4cbcb3131efeec30cf178c71191035c8c7f0e081e8f7caaa1f00ed0a77b08609",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 1,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 118–188",
+      "friction": "8–12",
+      "experience": "4–6",
+      "reframe": "10–12, 53–67",
+      "analogy": "59–67",
+      "exercise": "126–144"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2012956603297964167",
+    "url": "https://x.com/thedankoe/status/2012956603297964167",
+    "date": "2026-01-19",
+    "subject": "Focus and rest",
+    "format": "article",
+    "words": 5232,
+    "likes": 47138,
+    "bookmarks": 78820,
+    "views": 14348645,
+    "likes_per_1000_views": 3.285188,
+    "bookmarks_per_1000_views": 5.493202,
+    "reviewed": true,
+    "rea_evidence_id": "ev_afe5ffd3116499a1c64a9980a958cfdc067b2af7d9c5829434e4674640907bf4",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 99–109",
+      "friction": "10–12",
+      "reframe": "10–24, 160–168",
+      "analogy": "61–73",
+      "exercise": "303–315"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2014022520513634718",
+    "url": "https://x.com/thedankoe/status/2014022520513634718",
+    "date": "2026-01-21",
+    "subject": "Meaning in work",
+    "format": "article",
+    "words": 5876,
+    "likes": 7078,
+    "bookmarks": 8290,
+    "views": 1417954,
+    "likes_per_1000_views": 4.991699,
+    "bookmarks_per_1000_views": 5.846452,
+    "reviewed": true,
+    "rea_evidence_id": "ev_054cc93885bdb68e8524bf19fb0ece6a9ccdd776ac134aa4aa4ac3343d932168",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "4–18",
+      "reframe": "18, 356–370",
+      "analogy": "434–442",
+      "exercise": "356–370"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": []
+  },
+  {
+    "id": "2016200242690195509",
+    "url": "https://x.com/thedankoe/status/2016200242690195509",
+    "date": "2026-01-27",
+    "subject": "Strategic perspectives",
+    "format": "article",
+    "words": 3380,
+    "likes": 10544,
+    "bookmarks": 22671,
+    "views": 2312182,
+    "likes_per_1000_views": 4.560195,
+    "bookmarks_per_1000_views": 9.805024,
+    "reviewed": true,
+    "rea_evidence_id": "ev_e70d8729e7703f954804e3d5b47dcff8fb2b54048b24080742f2141ccd46e093",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 1,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 133–141, 174",
+      "friction": "8–12",
+      "preview": "16, 33–36, 167–176",
+      "reframe": "8–12, 48–52",
+      "analogy": "111–125",
+      "exercise": "153–161"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2023779299367809063",
+    "url": "https://x.com/thedankoe/status/2023779299367809063",
+    "date": "2026-02-17",
+    "subject": "Personal assessment",
+    "format": "article",
+    "words": 4760,
+    "likes": 16444,
+    "bookmarks": 45087,
+    "views": 5628253,
+    "likes_per_1000_views": 2.921688,
+    "bookmarks_per_1000_views": 8.010834,
+    "reviewed": true,
+    "rea_evidence_id": "ev_15bcdc03f90a874f3338d170faf14917fcf7c3dd7732938e141f4be9f06740fc",
+    "features": {
+      "promise": 0,
+      "friction": 0,
+      "experience": 1,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "experience": "12",
+      "reframe": "8–12, 28, 216–222",
+      "analogy": "8, 86, 173",
+      "exercise": "45, 187–206"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2036824811712942576",
+    "url": "https://x.com/thedankoe/status/2036824811712942576",
+    "date": "2026-03-25",
+    "subject": "Creative judgment",
+    "format": "article",
+    "words": 3451,
+    "likes": 7447,
+    "bookmarks": 15769,
+    "views": 4348801,
+    "likes_per_1000_views": 1.712426,
+    "bookmarks_per_1000_views": 3.626057,
+    "reviewed": true,
+    "rea_evidence_id": "ev_40b70226d225e5009247a7e8b8c0aad044d3702c26b9da92de71188b8532bc85",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 1,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "6–8",
+      "experience": "4–18",
+      "reframe": "8, 76–94, 237–250",
+      "analogy": "86–94, 159",
+      "exercise": "235–246"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2039738438602403899",
+    "url": "https://x.com/thedankoe/status/2039738438602403899",
+    "date": "2026-04-02",
+    "subject": "Essays as tests of belief",
+    "format": "article",
+    "words": 2957,
+    "likes": 4538,
+    "bookmarks": 5778,
+    "views": 765266,
+    "likes_per_1000_views": 5.929964,
+    "bookmarks_per_1000_views": 7.550316,
+    "reviewed": true,
+    "rea_evidence_id": "ev_a14d5f7538d4404896ad1c3a00d8e905a82593b134210cfc7f1b36d602246416",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 224–231",
+      "friction": "10–20",
+      "reframe": "8–10, 139–151, 214–229",
+      "analogy": "49–59, 112",
+      "exercise": "226–229"
+    },
+    "all_groups": [],
+    "article_groups": []
+  },
+  {
+    "id": "2048462348676124766",
+    "url": "https://x.com/thedankoe/status/2048462348676124766",
+    "date": "2026-04-26",
+    "subject": "Fitness and habit change",
+    "format": "article",
+    "words": 3838,
+    "likes": 5923,
+    "bookmarks": 9632,
+    "views": 893406,
+    "likes_per_1000_views": 6.629685,
+    "bookmarks_per_1000_views": 10.781213,
+    "reviewed": true,
+    "rea_evidence_id": "ev_61963f73652bd2a82ec062b0f2b28b42697b94e78e9ce2b7b9c2c12931710477",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "11–23",
+      "reframe": "116–124, 137–157",
+      "analogy": "74–100",
+      "exercise": "205–213"
+    },
+    "all_groups": [],
+    "article_groups": []
+  },
+  {
+    "id": "2069186019560394833",
+    "url": "https://x.com/thedankoe/status/2069186019560394833",
+    "date": "2026-06-23",
+    "subject": "Automation and employment",
+    "format": "article",
+    "words": 4404,
+    "likes": 5852,
+    "bookmarks": 11324,
+    "views": 4388256,
+    "likes_per_1000_views": 1.333559,
+    "bookmarks_per_1000_views": 2.580524,
+    "reviewed": true,
+    "rea_evidence_id": "ev_f3351652c3574485629e1abcbe5e2339ee1eb61eee7f15fc444676d29425a327",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 33–64, 283–341",
+      "friction": "4–14",
+      "reframe": "4–14, 133–143",
+      "analogy": "44–50",
+      "exercise": "283–315, 341"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": []
+  },
+  {
+    "id": "2073418764058825045",
+    "url": "https://x.com/thedankoe/status/2073418764058825045",
+    "date": "2026-07-04",
+    "subject": "Persuasion and career choices",
+    "format": "article",
+    "words": 2742,
+    "likes": 9732,
+    "bookmarks": 20025,
+    "views": 1753429,
+    "likes_per_1000_views": 5.550268,
+    "bookmarks_per_1000_views": 11.42048,
+    "reviewed": true,
+    "rea_evidence_id": "ev_7fcf5a8dea1bf94f13223e39fd5f984fdcf378102a71c98ad189d9fcb75f1373",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "friction": "4–8",
+      "reframe": "4–8, 18–20, 225–227",
+      "analogy": "50–52, 127–129, 131–149",
+      "exercise": "145–149",
+      "callback": "4–16, 197–201, 225–227"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2077513202527773093",
+    "url": "https://x.com/thedankoe/status/2077513202527773093",
+    "date": "2026-07-16",
+    "subject": "Writing to learn",
+    "format": "article",
+    "words": 3177,
+    "likes": 7131,
+    "bookmarks": 11203,
+    "views": 991844,
+    "likes_per_1000_views": 7.189639,
+    "bookmarks_per_1000_views": 11.295123,
+    "reviewed": true,
+    "rea_evidence_id": "ev_412bc9e3f844a3783bc79fef899e67ae5308fd848135abd95be50128f729af5d",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "4–8",
+      "reframe": "4–8, 142–156",
+      "analogy": "92–96",
+      "exercise": "209–227, 255–260"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": []
+  },
+  {
+    "id": "2081415714636996844",
+    "url": "https://x.com/thedankoe/status/2081415714636996844",
+    "date": "2026-07-26",
+    "subject": "Retention through projects",
+    "format": "article",
+    "words": 4017,
+    "likes": 23518,
+    "bookmarks": 59669,
+    "views": 13900380,
+    "likes_per_1000_views": 1.691896,
+    "bookmarks_per_1000_views": 4.292616,
+    "reviewed": true,
+    "rea_evidence_id": "ev_343d1391e2fe11af35f08ed869dd786d74cd4c07921534e573893564048000f6",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 66–76",
+      "friction": "5–9",
+      "reframe": "7–17, 120–140",
+      "analogy": "51–60",
+      "exercise": "299–311"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2086197754452377955",
+    "url": "https://x.com/thedankoe/status/2086197754452377955",
+    "date": "2026-08-09",
+    "subject": "Strategy and tactics",
+    "format": "article",
+    "words": 5572,
+    "likes": 10164,
+    "bookmarks": 22153,
+    "views": 1737326,
+    "likes_per_1000_views": 5.85037,
+    "bookmarks_per_1000_views": 12.751205,
+    "reviewed": true,
+    "rea_evidence_id": "ev_727f326036da1d7006c9f9338a475f6503aa764976e0c74e9a774f9d33071879",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "4–18",
+      "reframe": "10–18, 28–38, 253–255",
+      "analogy": "55–103",
+      "exercise": "259–268, 355–364"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2090204670845387043",
+    "url": "https://x.com/thedankoe/status/2090204670845387043",
+    "date": "2026-08-20",
+    "subject": "Resisting manipulation",
+    "format": "article",
+    "words": 3651,
+    "likes": 5308,
+    "bookmarks": 9022,
+    "views": 642764,
+    "likes_per_1000_views": 8.258085,
+    "bookmarks_per_1000_views": 14.036256,
+    "reviewed": true,
+    "rea_evidence_id": "ev_a6a926c6e313dce57755ef6fa49b66ba8b6ab41c1ee19842e5de574d6e6b013a",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 153–202",
+      "friction": "5–11",
+      "reframe": "7–11, 72–82",
+      "analogy": "28–32, 66–88",
+      "exercise": "274–278"
+    },
+    "all_groups": [],
+    "article_groups": []
+  },
+  {
+    "id": "2090507819229589650",
+    "url": "https://x.com/thedankoe/status/2090507819229589650",
+    "date": "2026-08-21",
+    "subject": "Repeatable idea development",
+    "format": "post",
+    "words": 918,
+    "likes": 928,
+    "bookmarks": 901,
+    "views": 147938,
+    "likes_per_1000_views": 6.272898,
+    "bookmarks_per_1000_views": 6.090389,
+    "reviewed": true,
+    "rea_evidence_id": "ev_bb0141fcd4cb54c6655f9228438085738db95d5a1401b5a63c6e86272fb53fd1",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 1,
+      "preview": 1,
+      "reframe": 1,
+      "analogy": 0,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "5–18",
+      "experience": "1–3",
+      "preview": "11, 102–110",
+      "reframe": "16–28, 40–58",
+      "exercise": "74–82"
+    },
+    "all_groups": [],
+    "article_groups": null
+  },
+  {
+    "id": "2093051293078261973",
+    "url": "https://x.com/thedankoe/status/2093051293078261973",
+    "date": "2026-08-28",
+    "subject": "Delegating digital work",
+    "format": "article",
+    "words": 3478,
+    "likes": 10735,
+    "bookmarks": 22892,
+    "views": 3119981,
+    "likes_per_1000_views": 3.440726,
+    "bookmarks_per_1000_views": 7.337224,
+    "reviewed": true,
+    "rea_evidence_id": "ev_f4b0e1c59c9d679f7bbfb5bd46818efc7ee7e4448a273cfa049406264eff365a",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "friction": "10–24",
+      "reframe": "10–24, 303–313",
+      "analogy": "36–40",
+      "exercise": "303–319",
+      "callback": "20–24, 303–319"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2098813973714149757",
+    "url": "https://x.com/thedankoe/status/2098813973714149757",
+    "date": "2026-09-12",
+    "subject": "Goals and approval",
+    "format": "article",
+    "words": 2844,
+    "likes": 21627,
+    "bookmarks": 31415,
+    "views": 5504724,
+    "likes_per_1000_views": 3.928807,
+    "bookmarks_per_1000_views": 5.706916,
+    "reviewed": true,
+    "rea_evidence_id": "ev_7d5095055999580cb5c3f1f3287eaf7acc7bb9b317f010e2f482fae2e57a4d1d",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 0,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "6–18",
+      "reframe": "8–16, 74–78, 101–107",
+      "exercise": "148–182"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  },
+  {
+    "id": "2101361833940791607",
+    "url": "https://x.com/thedankoe/status/2101361833940791607",
+    "date": "2026-09-19",
+    "subject": "Habit design",
+    "format": "article",
+    "words": 2893,
+    "likes": 11858,
+    "bookmarks": 27103,
+    "views": 3571593,
+    "likes_per_1000_views": 3.320087,
+    "bookmarks_per_1000_views": 7.588491,
+    "reviewed": true,
+    "rea_evidence_id": "ev_215d0151eb640bbc4932d84736743853159c0648375d3baae1f4468395d3603e",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 160–204",
+      "friction": "10–18",
+      "reframe": "12–18, 160–190",
+      "analogy": "46–54, 158, 208–210",
+      "exercise": "184–190, 198–204"
+    },
+    "all_groups": [
+      "bookmarks"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "middle"
+    ]
+  },
+  {
+    "id": "2107151068446789829",
+    "url": "https://x.com/thedankoe/status/2107151068446789829",
+    "date": "2026-10-05",
+    "subject": "A business around interests",
+    "format": "article",
+    "words": 6736,
+    "likes": 7255,
+    "bookmarks": 13224,
+    "views": 792767,
+    "likes_per_1000_views": 9.151491,
+    "bookmarks_per_1000_views": 16.680815,
+    "reviewed": true,
+    "rea_evidence_id": "ev_9a8eba2055694f197cd7d087e24b69c70100703743b837e802b5e940831bbea7",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 1,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "promise": "1, 60–65, 303–319",
+      "friction": "4–16",
+      "experience": "6",
+      "reframe": "8–16, 97–109",
+      "analogy": "93–113, 139–153",
+      "exercise": "97–113, 141–159"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": [
+      "middle"
+    ]
+  },
+  {
+    "id": "2112586533610156368",
+    "url": "https://x.com/thedankoe/status/2112586533610156368",
+    "date": "2026-10-20",
+    "subject": "Teaching from experience",
+    "format": "article",
+    "words": 2964,
+    "likes": 6697,
+    "bookmarks": 11316,
+    "views": 1314910,
+    "likes_per_1000_views": 5.093124,
+    "bookmarks_per_1000_views": 8.605912,
+    "reviewed": true,
+    "rea_evidence_id": "ev_d27363ce6194c42f7d8d5d7f335345ffd2d7125fcaad8dc988b5679679986f3b",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 0,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "friction": "16–22",
+      "reframe": "4–20, 43, 62–68",
+      "exercise": "156–174",
+      "callback": "4–12, 205–207, 223–229"
+    },
+    "all_groups": [
+      "middle"
+    ],
+    "article_groups": []
+  },
+  {
+    "id": "2117664712532123680",
+    "url": "https://x.com/thedankoe/status/2117664712532123680",
+    "date": "2026-11-03",
+    "subject": "AI and sustained interest",
+    "format": "article",
+    "words": 3665,
+    "likes": 15024,
+    "bookmarks": 36521,
+    "views": 4345138,
+    "likes_per_1000_views": 3.457658,
+    "bookmarks_per_1000_views": 8.405026,
+    "reviewed": true,
+    "rea_evidence_id": "ev_6860474d119c92f28fe3fa6d9be93d6c3bb2e887a30126145872c5c769551fad",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 0,
+      "exercise": 1,
+      "callback": 0
+    },
+    "locators": {
+      "friction": "8–10",
+      "reframe": "4–12, 66–70",
+      "exercise": "154–227"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes",
+      "middle"
+    ]
+  },
+  {
+    "id": "2125643815122002300",
+    "url": "https://x.com/thedankoe/status/2125643815122002300",
+    "date": "2026-11-25",
+    "subject": "A morning work hour",
+    "format": "article",
+    "words": 3206,
+    "likes": 13114,
+    "bookmarks": 26396,
+    "views": 2176248,
+    "likes_per_1000_views": 6.025968,
+    "bookmarks_per_1000_views": 12.129132,
+    "reviewed": true,
+    "rea_evidence_id": "ev_d7ea73c3c17f00f198ab78bd401d16c1f9329a594e850811f2a054aaa38e1ad2",
+    "features": {
+      "promise": 1,
+      "friction": 1,
+      "experience": 1,
+      "preview": 1,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "promise": "1, 175–195",
+      "friction": "4–8",
+      "experience": "10–12",
+      "preview": "4–8, 175–195",
+      "reframe": "10–12, 44–46",
+      "analogy": "55–61",
+      "exercise": "175–195",
+      "callback": "4–8, 175–195"
+    },
+    "all_groups": [
+      "likes"
+    ],
+    "article_groups": [
+      "likes",
+      "middle"
+    ]
+  },
+  {
+    "id": "2132159151375876178",
+    "url": "https://x.com/thedankoe/status/2132159151375876178",
+    "date": "2026-12-13",
+    "subject": "Career exploration",
+    "format": "article",
+    "words": 3583,
+    "likes": 34864,
+    "bookmarks": 73752,
+    "views": 31659913,
+    "likes_per_1000_views": 1.101203,
+    "bookmarks_per_1000_views": 2.329507,
+    "reviewed": true,
+    "rea_evidence_id": "ev_4753ec90b1ffab7326641a3ad65cf99657da096a69af7e34401d75a810c9a867",
+    "features": {
+      "promise": 0,
+      "friction": 1,
+      "experience": 0,
+      "preview": 0,
+      "reframe": 1,
+      "analogy": 1,
+      "exercise": 1,
+      "callback": 1
+    },
+    "locators": {
+      "friction": "6–16",
+      "reframe": "6–16, 50–64",
+      "analogy": "155–171",
+      "exercise": "208–228, 234",
+      "callback": "6–16, 198–206, 238–244"
+    },
+    "all_groups": [
+      "bookmarks",
+      "likes"
+    ],
+    "article_groups": [
+      "bookmarks",
+      "likes"
+    ]
+  }
+]

@@ -4,6 +4,8 @@ The `fair-copy` skill rewrites the sentence patterns that make text read as writ
 
 ## What is here
 
+- [`write-blog/`](write-blog/README.md) gives the method, data and results for the study of 30 posts by Dan Koe.
+
 - `model-register-drift/` is a copy of the [model-register-drift](https://github.com/oaustegard/experiments/tree/1f3e6192b4d1f5ddbe1104eecbfd5a5b5c0f7b45/model-register-drift) folder of `oaustegard/experiments` at commit `1f3e6192`, by Oskar Austegard, under the MIT license in `model-register-drift/LICENSE`. Its `RESULTS.md` gives the method and the results, and its `FABLE-ADDENDUM.md` covers Fable 5.1. `blind/` holds 10 of the samples under shuffled names (`blind_key.json` maps them) for the blind judging that `RESULTS.md` describes. The other files are the scripts, inputs and outputs of the scoring and the judging that `RESULTS.md` describes, and `ERRORS.md` lists what went wrong during the upstream runs. The copy is the same as the upstream folder, with 3 differences:
   - It adds `LICENSE` from the root of `oaustegard/experiments`.
   - `score.py` runs the linter of this repository, `skills/fair-copy/scripts/prose_lint.py`. It finds that file from its own location, so it works from any folder. Upstream it runs the linter from the folder where the upstream skill is installed.
