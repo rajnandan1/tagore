@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tagore",
-  "version": "0.10.0",
-  "description": "Edit technical prose, prepare messages for their recipients and review changed docs with a fresh reader.",
+  "version": "0.11.0",
+  "description": "Write blog posts, edit technical prose, prepare messages for their recipients and review changed docs with a fresh reader.",
   "extensions": {
     "com.openai": {
       "hooks": "./codex/hooks.json",

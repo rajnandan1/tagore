@@ -8,10 +8,11 @@ Tagore works with three kinds of text in Claude Code and Codex.
 
 ## Parts and triggers
 
-tagore ships 4 main parts, plus a reminder hook paired with the output style.
+Tagore ships 5 main parts, plus a reminder hook paired with the output style.
 
 | Part | Covers | When it runs |
 |---|---|---|
+| [The `write-blog` skill](write-blog.md) | Blog posts | When you ask for a post, an outline for a post or help with its structure |
 | [The `fair-copy` skill](fair-copy.md) | Docs | When you call it or the assistant selects it for a doc |
 | [The `send-ready` skill](send-ready.md) | Messages | When you call it or the assistant selects it for a message |
 | [Fresh Eyes Stop hook](hooks.md) | Changed `.md` and `.html` files | When the assistant ends a turn with [Fresh Eyes enabled](hooks.md) |
@@ -20,13 +21,15 @@ tagore ships 4 main parts, plus a reminder hook paired with the output style.
 
 The Stop hook inspects only `.md` and `.html` files on disk, so it does not see text the assistant posts elsewhere (such as a PR description or an email draft).
 
-None of `fair-copy`, `send-ready` or the Stop hook touches files inside a `.scratch/` or `scratch/` folder anywhere in a project, even if you invoke a skill on that path. Those folders hold working notes rather than docs or messages; move a file out if you want it checked. [Files that the Stop hook skips](skipped-files.md) gives the full exclusion list.
+The skills and the Stop hook skip files inside a `.scratch/` or `scratch/` folder anywhere in a project, even if you invoke a skill on that path. Those folders hold working notes rather than docs or messages; move a file out if you want it checked. [Files that the Stop hook skips](skipped-files.md) gives the full exclusion list.
 
 ## Docs
 
+[`write-blog`](write-blog.md) drafts a post from your material. It uses `fair-copy` for the final edit.
+
 [`fair-copy`](fair-copy.md) identifies the point of the draft, scans for stock phrases and asks a model to check the structure. After the rewrite, it compares names, numbers, quotes, links and words that limit certainty against the source. [Network calls and files written](network-and-files.md) explains which passages each agent sends to a model.
 
-The skill can ask a new reader to check the result even with the hooks off. The optional [Fresh Eyes Stop hook](hooks.md) also covers changes outside the skill. When at least 20 characters of visible prose change across eligible files, the hook checks for a review request after the last edit. If it finds none, it asks for a review once.
+`fair-copy` can ask a new reader to check the result even with the hooks off. The optional [Fresh Eyes Stop hook](hooks.md) also covers changes outside the skill. When at least 20 characters of visible prose change across eligible files, the hook checks for a review request after the last edit. If it finds none, it asks for a review once.
 
 ## Messages
 

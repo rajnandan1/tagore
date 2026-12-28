@@ -1,0 +1,60 @@
+---
+name: write-blog
+description: Draft or outline a blog post from a topic or notes. Revise a blog draft to engage readers, strengthen the opening or develop the argument. For proofreading alone use fair-copy. Skip social posts, private messages and files in scratch/ or .scratch/.
+metadata:
+  version: 0.1.0
+---
+
+# Write a blog post
+
+Write for one reader who has a reason to care today. Keep the author's voice and the requested format. For a request limited to titles, an outline or a new opening, return just that part. Otherwise return the finished post with its title. Keep planning notes out of the post. Do not publish it.
+
+## Find the point
+
+Read the material first. In a voice sample, notice which details the author dwells on and how they express doubt or humor. When revising, keep the lines that sound most like them.
+
+Compare what the reader hoped for with what happened. Look for a detail the usual explanation cannot account for. Decide what the reader will see or do differently by the end. Narrow a generic answer to one decision or moment.
+
+Use details only this author can supply, such as a failed attempt or a reservation about their own advice. Never invent experiences, quotations or results. Check each first-person claim against the notes. That includes what the author thought or felt. Where the notes give only an action, let the action speak for itself.
+
+If the piece depends on a missing fact or experience, ask one focused question. Otherwise use the material at hand. A clearly hypothetical example can illustrate an idea.
+
+## Give the reader a reason to continue
+
+Try a title that names the outcome and one that names the puzzle. Choose the more specific one the post can deliver. Only promise a time or a number if the body supports it.
+
+Start where the reader can recognize the problem. Show the cost or surprise in a concrete detail and give the reader an early answer. Let the unresolved part carry the story. If the author has made the same mistake, their account can help the reader feel understood.
+
+Follow the reader's next question. If a familiar remedy failed, show why it seemed sensible. Revisit the same moment with a different explanation. For example, what does someone gain by keeping a habit they say they want to break? Treat the motive as a possibility until the evidence supports it. Show how readers can tell competing explanations apart.
+
+In a longer piece, read the headings in order. Could you shuffle the sections without changing the argument? If so, look for the question one section leaves for the next. Move between an idea and a scene where it matters. Cut sections that repeat the point in new words.
+
+## Deliver what the title promised
+
+For a practical post, turn the explanation into a test. Ask readers to examine a recent example of their own. Show how different answers change their next move. When the change takes time, separate what they can do today from the result they can check later.
+
+In a personal essay, revisit a detail from the opening once the reader can see it differently. Leave a real doubt unresolved if the author still has it. Stop when the post has delivered its answer.
+
+## Worked example
+
+Take a hypothetical team that cut its build time from twelve minutes to four. The release log gives the writer a better opening than a list of speed tips.
+
+> **Four minutes to build a patch, three days to get it to a customer**
+>
+> At noon on Tuesday the patch passed its last check. Our customer got the fix at noon on Friday. Did the patch spend three days in code review?
+>
+> I checked the review. We had approval by Tuesday morning. We saved eight minutes on every build, but we still shipped only on Fridays.
+>
+> Take the last patch a customer had to wait for. Check when it was ready against the release calendar. If it missed the cutoff by five minutes, those eight minutes matter. If it sat ready for three days, ask who can schedule an earlier release.
+
+The review time rules out one explanation. Without that detail and the release schedule, the writer could pose the question but could not answer it.
+
+## Read it once as the reader
+
+Find the passage that fulfills the title. If it is missing, supply it or narrow the title. Check whether the strongest objection changes the advice. Check facts against the original sources and link each source next to the claim it supports.
+
+When Tagore's `fair-copy` and `python3` are available, use the skill in embedded mode for the final prose edit. Otherwise read the draft yourself and return the post after the same factual checks. Compare the result with the original notes. Check the scope of each claim, especially whether a single event became a pattern or a guess became a fact.
+
+## Source
+
+[Dan Koe's essay on X](https://x.com/thedankoe/status/2010751592346030461) starts with abandoned resolutions. Each of the first few sections revisits the same behavior with a different explanation. Later, readers test the ideas over the course of a day. The final analogy gives them a way to remember how the parts fit. Use only the techniques that suit the post. Leave the source's wording and personal claims with its author.

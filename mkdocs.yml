@@ -13,6 +13,7 @@ nav:
   - How it works: how-it-works.md
   - Examples: examples.md
   - Guides:
+      - The write-blog skill: write-blog.md
       - The fair-copy skill: fair-copy.md
       - The send-ready skill: send-ready.md
       - Hooks: hooks.md
