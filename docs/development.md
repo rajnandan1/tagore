@@ -4,7 +4,7 @@ This reference covers repository layout, tests and the local docs build for anyo
 
 ## Layout
 
-Codex and Claude Code share all three skills and the text of the reply style. Each agent has its own plugin manifest and marketplace file. A manifest tells the agent which parts to load. A marketplace file tells it where to find the plugin.
+Codex and Claude Code share the skills and the text of the reply style. Each agent has its own plugin manifest and marketplace file. A manifest tells the agent which parts to load. A marketplace file tells it where to find the plugin.
 
 ```
 plugin.json                             the Codex manifest
@@ -21,6 +21,8 @@ skills/fair-copy/references/             the pattern list and the notes that fai
 skills/fair-copy/tests/                  the tests of fair-copy
 skills/send-ready/SKILL.md               the send-ready skill
 skills/write-blog/SKILL.md               the write-blog skill
+skills/write-tweet/SKILL.md              the write-tweet skill
+skills/write-tweet/references/ranking.md the evidence from X's For You code
 styles/straight-talk/straight-talk.md    the output style
 styles/straight-talk/hooks/              the Claude Code reminder hook config
 styles/straight-talk/scripts/            the reminder hook
