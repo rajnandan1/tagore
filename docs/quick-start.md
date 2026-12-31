@@ -31,9 +31,9 @@ For a one-session trial without installing, clone [tagore](https://github.com/ra
 
 Start with `$tagore:write-blog` in Codex or `/tagore:write-blog` in Claude Code. In the same message, paste the request from [the pottery class example](write-blog.md#pottery-class-example). Both agents return a title and a draft in chat.
 
-### Use the same notes for X
+### Write a post for X
 
-Use `$tagore:write-tweet` in Codex or `/tagore:write-tweet` in Claude Code. In the same chat, try “Turn the pottery teacher's notes into one post for X.” [Compare two possible openings](write-tweet.md#pottery-class-example).
+Use `$tagore:write-tweet` in Codex or `/tagore:write-tweet` in Claude Code. The command alone starts a [short interview](write-tweet.md#start-without-a-topic). If you have the pottery notes in chat, try “Turn the pottery teacher's notes into one post for X.” [Compare two possible openings](write-tweet.md#pottery-class-example).
 
 ## 3. Rewrite a draft with `fair-copy`
 
