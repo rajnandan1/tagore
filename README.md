@@ -5,19 +5,20 @@
   </picture>
 </h1>
 
-Tagore helps Claude Code and Codex write blog posts, edit docs, prepare messages and write clear replies.
+Tagore helps Claude Code and Codex write blog posts and posts for X, edit docs, prepare messages and write clear replies.
 
 - **[The `write-blog` skill](docs/write-blog.md)** turns notes into a blog post or helps you revise its structure.
+- **[The `write-tweet` skill](docs/write-tweet.md)** drafts or revises a post, quote post or thread for X (Twitter).
 - **The `fair-copy` skill** edits a doc for clarity and checks that the rewrite kept the facts the reader needs.
 - **The `send-ready` skill** prepares a message for a person or another agent. It checks what the recipient can infer and keeps private notes out of the draft.
 - **[Fresh Eyes](docs/hooks.md)** uses a Stop hook to request an independent review of changed Markdown or HTML files before the assistant finishes. It is off by default.
 - **The `straight-talk` output style** asks the assistant to give you the answer first, keep numbers exact and define new terms.
 
-`fair-copy`, its scripts and the Stop hook come from Oskar Austegard's declauding skill (see Credit). Tagore provides its own `write-blog`, `send-ready` and `straight-talk`.
+`fair-copy`, its scripts and the Stop hook come from Oskar Austegard's declauding skill (see Credit). Tagore provides its own `write-blog`, `write-tweet`, `send-ready` and `straight-talk`.
 
 ## Install
 
-All three skills work without hooks in both agents. The `fair-copy` scripts require `python3`. If either `fair-copy` or `python3` is unavailable, `write-blog` still returns a post after the assistant reviews the draft itself.
+All skills work without hooks in both agents. The `fair-copy` scripts require `python3`. If either `fair-copy` or `python3` is unavailable, `write-blog` still returns a post after the assistant reviews the draft itself.
 
 ### Codex
 
@@ -28,7 +29,7 @@ codex plugin marketplace add rajnandan1/tagore
 codex plugin add tagore@tagore
 ```
 
-In a new chat, use `$tagore:write-blog` for a blog post, `$tagore:fair-copy` for a prose edit or `$tagore:send-ready` for a message.
+In a new chat, use `$tagore:write-blog` for a blog post, `$tagore:write-tweet` for X, `$tagore:fair-copy` for a prose edit or `$tagore:send-ready` for a message.
 For automatic review requests or the reply style, [review and enable the optional hooks](docs/hooks.md#codex).
 
 ### Claude Code
@@ -40,7 +41,7 @@ Run both commands inside Claude Code.
 /plugin install tagore@tagore
 ```
 
-Use `/tagore:write-blog` for a blog post, `/tagore:fair-copy` for a prose edit or `/tagore:send-ready` for a message.
+Use `/tagore:write-blog` for a blog post, `/tagore:write-tweet` for X, `/tagore:fair-copy` for a prose edit or `/tagore:send-ready` for a message.
 
 To try it for one session, clone this repository and start Claude Code with `claude --plugin-dir /path/to/tagore`.
 
@@ -52,10 +53,11 @@ To turn it off, run `claude plugin disable tagore@tagore`. This turns off the sk
 
 The docs are a website at <https://tagore.rajnandan.com/>. Its pages are the Markdown files in `docs/`:
 
-- [Quick start](docs/quick-start.md) installs tagore and uses each of the 5 parts once.
+- [Quick start](docs/quick-start.md) installs tagore and shows how to use each part.
 - [How it works](docs/how-it-works.md) says which part works on which text, and when each part runs.
 - [Examples](https://tagore.rajnandan.com/examples/) shows real runs of `fair-copy`, the Stop hook and the reply style.
-- [The `write-blog` skill](docs/write-blog.md) shows how to turn notes into a post.
+- [The `write-blog` skill](docs/write-blog.md) shows how to turn notes into a blog post.
+- [The `write-tweet` skill](docs/write-tweet.md) shows how to use the same notes for X. The [source notes](skills/write-tweet/references/ranking.md) explain how X ranks posts.
 - [The `fair-copy` skill](docs/fair-copy.md) says how to call the skill and gives its 5 steps.
 - [The `send-ready` skill](docs/send-ready.md) says how to call the skill and gives its 5 steps for outbound messages.
 - [Hooks](docs/hooks.md) explains how to enable Fresh Eyes and the reply style in each agent.
@@ -67,7 +69,7 @@ The docs are a website at <https://tagore.rajnandan.com/>. Its pages are the Mar
 ## Credit
 
 <!-- --8<-- [start:credit] -->
-The `fair-copy` skill started from Oskar Austegard’s declauding version 0.14.0, with its scripts, tests and hook config. It comes from [oaustegard/claude-skills](https://github.com/oaustegard/claude-skills/tree/366e2f2c61fbd4291774ae4d35f32bf66e3ee2e9/declauding) at commit `366e2f2c`, under the MIT license in `LICENSE`. tagore adds the plugin manifest, the marketplace file, the README, the docs in `docs/`, `GLOSSARY.md` (which defines the terms "reply", "doc" and "message"), `evidence/README.md`, the Fable 5.2 samples in `evidence/fable-5-2/`, the `write-blog` skill in `skills/write-blog/`, the `send-ready` skill in `skills/send-ready/`, and the `straight-talk` output style with its reminder hook in `styles/straight-talk/`.
+The `fair-copy` skill started from Oskar Austegard’s declauding version 0.14.0, with its scripts, tests and hook config. It comes from [oaustegard/claude-skills](https://github.com/oaustegard/claude-skills/tree/366e2f2c61fbd4291774ae4d35f32bf66e3ee2e9/declauding) at commit `366e2f2c`, under the MIT license in `LICENSE`. tagore adds the plugin manifest, the marketplace file, the README, the docs in `docs/`, `GLOSSARY.md` (which defines the terms "reply", "doc" and "message"), `evidence/README.md`, the Fable 5.2 samples in `evidence/fable-5-2/`, the `write-blog` skill in `skills/write-blog/`, the `write-tweet` skill in `skills/write-tweet/`, the `send-ready` skill in `skills/send-ready/`, and the `straight-talk` output style with its reminder hook in `styles/straight-talk/`.
 `evidence/model-register-drift/` is a copy of the samples and scores by Oskar Austegard in [oaustegard/experiments](https://github.com/oaustegard/experiments/tree/1f3e6192b4d1f5ddbe1104eecbfd5a5b5c0f7b45/model-register-drift) at commit `1f3e6192`, under the MIT license in its own `LICENSE`. `evidence/README.md` says what the copy holds and how it differs from upstream.
 
 tagore changes 13 things in the declauding files from `oaustegard/claude-skills`. The `SKILL.md`, `hooks/`, `references/`, `scripts/` and `tests/` paths in this list are inside `skills/fair-copy/`.

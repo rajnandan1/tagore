@@ -13,8 +13,8 @@ codex plugin marketplace add rajnandan1/tagore
 codex plugin add tagore@tagore
 ```
 
-In a new chat, use `$tagore:write-blog` for a blog post, `$tagore:fair-copy` for a prose edit or `$tagore:send-ready` for a message.
-All three skills work without hooks. For automatic review requests or the reply style, [review and enable the optional hooks](hooks.md#codex).
+In a new chat, use `$tagore:write-blog` for a blog post, `$tagore:write-tweet` for X, `$tagore:fair-copy` for a prose edit or `$tagore:send-ready` for a message.
+All skills work without hooks. For automatic review requests or the reply style, [review and enable the optional hooks](hooks.md#codex).
 
 ### Claude Code
 
@@ -30,6 +30,10 @@ For a one-session trial without installing, clone [tagore](https://github.com/ra
 ## 2. Draft a blog post with `write-blog`
 
 Start with `$tagore:write-blog` in Codex or `/tagore:write-blog` in Claude Code. In the same message, paste the request from [the pottery class example](write-blog.md#pottery-class-example). Both agents return a title and a draft in chat.
+
+### Use the same notes for X
+
+Use `$tagore:write-tweet` in Codex or `/tagore:write-tweet` in Claude Code. In the same chat, try “Turn the pottery teacher's notes into one post for X.” [Compare two possible openings](write-tweet.md#pottery-class-example).
 
 ## 3. Rewrite a draft with `fair-copy`
 
