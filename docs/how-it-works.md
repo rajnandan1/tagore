@@ -11,7 +11,7 @@ Tagore works with three kinds of text in Claude Code and Codex.
 | Part | Covers | When it runs |
 |---|---|---|
 | [The `write-blog` skill](write-blog.md) | Blog posts | When you ask for a blog post, an outline or help with its structure |
-| [The `write-tweet` skill](write-tweet.md) | Posts and threads on X | When you ask for a tweet, a revision for X or an explanation of how For You ranks posts |
+| [The `write-tweet` skill](write-tweet.md) | Posts and threads on X | When you need an idea, a draft, a revision, saved work or an explanation of how For You ranks posts |
 | [The `fair-copy` skill](fair-copy.md) | Docs | When you call it or the assistant selects it for a doc |
 | [The `send-ready` skill](send-ready.md) | Messages | When you call it or the assistant selects it for a message |
 | [Fresh Eyes Stop hook](hooks.md) | Changed `.md` and `.html` files | When the assistant ends a turn with [Fresh Eyes enabled](hooks.md) |
@@ -26,7 +26,7 @@ The skills and the Stop hook skip files inside a `.scratch/` or `scratch/` folde
 
 [`write-blog`](write-blog.md) drafts a blog post from your material. It uses `fair-copy` for the final edit.
 
-[`write-tweet`](write-tweet.md) drafts a post for X. It checks the claims against your material and checks the length of each post. It returns the draft in chat.
+[`write-tweet`](write-tweet.md) can start with a question, your notes or sources you choose. It checks claims and post length before it returns the draft in chat. It can [save preferences and draft history](network-and-files.md#write-tweet) on request.
 
 [`fair-copy`](fair-copy.md) identifies the point of the draft, scans for stock phrases and asks a model to check the structure. After the rewrite, it compares names, numbers, quotes, links and words that limit certainty against the source. [Network calls and files written](network-and-files.md) explains which passages each agent sends to a model.
 

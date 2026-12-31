@@ -12,6 +12,7 @@ plugin.json                             the Codex manifest
 codex/hooks.json                         the three Codex hook commands
 codex/hook.py                            the Codex settings and turn checks
 tests/test_codex.py                      the Codex tests
+tests/test_write_tweet.py                the tests for draft history and preferences
 .claude-plugin/plugin.json               the Claude Code manifest
 .claude-plugin/marketplace.json          the Claude Code marketplace
 skills/fair-copy/SKILL.md                the fair-copy skill
@@ -22,7 +23,11 @@ skills/fair-copy/tests/                  the tests of fair-copy
 skills/send-ready/SKILL.md               the send-ready skill
 skills/write-blog/SKILL.md               the write-blog skill
 skills/write-tweet/SKILL.md              the write-tweet skill
+skills/write-tweet/references/ideas.md   the interview and optional bookmark review
+skills/write-tweet/references/history.md the rules for saved drafts and revisions
+skills/write-tweet/references/preferences.md  the rules for writing preferences
 skills/write-tweet/references/ranking.md the evidence from X's For You code
+skills/write-tweet/scripts/              the local history and preferences helpers
 styles/straight-talk/straight-talk.md    the output style
 styles/straight-talk/hooks/              the Claude Code reminder hook config
 styles/straight-talk/scripts/            the reminder hook

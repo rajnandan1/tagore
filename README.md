@@ -8,7 +8,7 @@
 Tagore helps Claude Code and Codex write blog posts and posts for X, edit docs, prepare messages and write clear replies.
 
 - **[The `write-blog` skill](docs/write-blog.md)** turns notes into a blog post or helps you revise its structure.
-- **[The `write-tweet` skill](docs/write-tweet.md)** drafts or revises a post, quote post or thread for X (Twitter).
+- **[The `write-tweet` skill](docs/write-tweet.md)** helps you find an idea, write a post or thread for X (Twitter) and save drafts for later.
 - **The `fair-copy` skill** edits a doc for clarity and checks that the rewrite kept the facts the reader needs.
 - **The `send-ready` skill** prepares a message for a person or another agent. It checks what the recipient can infer and keeps private notes out of the draft.
 - **[Fresh Eyes](docs/hooks.md)** uses a Stop hook to request an independent review of changed Markdown or HTML files before the assistant finishes. It is off by default.
